@@ -10,7 +10,7 @@ This repository contains the paper, its independent exact-arithmetic verifiers, 
 
 ## Lean verification
 
-The project uses Lean and Mathlib v4.33.1. Its rounding proof imports the separate Alon–Kim Lean project. Place a compatible checkout named `alon-kim-lean` next to this repository, with `Analysis/lakefile.toml` inside it. The pinned Mathlib revision is recorded in [the Lake manifest](lean/lake-manifest.json).
+The project uses Lean and Mathlib v4.33.1. Its rounding proof imports the separate [Alon–Kim Lean project](https://github.com/Conrules/alon-kim-lean). Check out [its release commit](https://github.com/Conrules/alon-kim-lean/commit/5b39a54837f3b6050414b33bae5fffc994b819e1) in a directory named `alon-kim-lean` next to this repository. The pinned Mathlib revision is recorded in [the Lake manifest](lean/lake-manifest.json).
 
 Run these commands from the `lean/` directory with the declared toolchain.
 
