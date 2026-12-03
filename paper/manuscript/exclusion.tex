@@ -1,0 +1,910 @@
+\section{Variance bounds at a putative minimizer}
+\label{excl:variance}
+
+Throughout this section, assume that the balanced minimizer \(w\) has
+common fee \(t<1/10\). Use the orientation in which the red price is
+\(h\leq 1/2\). Let \(z\) be the affine padding of the same cover to fee
+\(1/10\) in each color, and write
+\[
+ V_v=\mathbb E[v(1-v)],\qquad
+ \Delta=\frac15-2t,\qquad
+ \Lambda=\frac{15}{4}\left(\frac15-2c_0\right).
+\]
+For a color \(C\), let \(p_C\) be its edge probability and let \(\lambda_C\)
+be the padding parameter, so \(z=w+\lambda_C(1-w)\) on that color.
+Since \(p_C\geq 1/3-t\), we have \(p_C-t\geq 2/15\) and
+\[
+ 0\leq \lambda_C=\frac{1/10-t}{p_C-t}
+       \leq\frac{15}{2}(1/10-c_0)=\Lambda.
+\]
+For \(f(u)=u(1-u)\) and \(0\leq w\leq z\leq1\), the identity
+\(f(w)-f(z)=(z-w)(w+z-1)\) yields
+\begin{equation}
+ V_w\leq V_z+\Delta\leq V_z+\frac15-2c_0 .
+ \label{excl:transfer}
+\end{equation}
+
+\begin{lemma}
+\label{excl:first-price}
+The red price satisfies \(h>6197/12500\).
+\end{lemma}
+
+\begin{proof}
+For \(1/2\leq q<1\), if the original blue weights are at most \(q\),
+the blue measure \(\tau_B\) is supported on triples in \([0,q]^3\)
+with sum 1. The maximum of the sum of squares on this polytope is
+\(q^2+(1-q)^2\). Indeed, a convex function has a maximum at a vertex,
+and a vertex has at least two coordinates at endpoints of their
+intervals. The vertices are the permutations of \((q,1-q,0)\),
+including the coincident endpoint case \(q=1/2\).
+The total mass of \(\tau_B\) is \(t\). By
+\eqref{eq:tight-marginals} with \(f(u)=u(1-u)\),
+\[
+ V_w\geq\mathbb E[\mathbf 1_B f(w)]\geq 2q(1-q)t.
+\]
+If \(h\leq 6197/12500\), the blue cap \(h/(1-h)\) is at most
+\(q=6197/6303\), so this estimate applies with that fixed \(q\).
+Section~\ref{sec:certificates} gives \(V_z\leq 3297/10^6\).
+The exact comparison is
+\[
+ 2\frac{6197}{6303}\left(1-\frac{6197}{6303}\right)c_0
+ -\left(\frac{3297}{10^6}+\frac15-2c_0\right)
+ =\frac{25287115541}{3972780900000000}>0,
+\]
+contradicting \eqref{excl:transfer}.
+\end{proof}
+
+\subsection{Geometry of five fixed roots}
+\label{excl:geometry}
+
+Fix an induced pentagon in a sample, so each color on its five roots
+forms a cycle. Index its roots \(r_0,\ldots,r_4\) in red cyclic order,
+with indices taken modulo 5. Let \(c(i,j)\) be the template color
+between \(i\) and \(j\). An outside vertex \(x\) belongs to clone
+class \(i\) if \(xr_j\) has color \(c(i,j)\) for every \(j\ne i\).
+the edge \(xr_i\) may have either color. For distinct \(i,j\), the
+template rows \(i,j\) differ on at least one index other than \(i,j\)
+(as one sees for \(j=i+1,i+2\), and then by reflection).
+Thus these classes are disjoint. Write \(a_i\) for their masses,
+\(a_{\max}=\max_i a_i\), and \(b=1-\sum_i a_i\) for the mass
+of outside vertices having no clone class. Use the padded weights
+throughout this subsection. For \(x\) in class \(i\) put
+\[
+ R(x)=\sum_{j\ne i}z(xr_j),\qquad
+ R_*=\mathbb E[\mathbf 1_{\{x\text{ in a clone class}\}}R(x)
+                  \mid \text{five decorated roots}].
+\]
+The masses above and all conditional expectations refer to an
+independent outside vertex and its attachments, with the root
+variables, including their edge decorations, held fixed.
+
+\begin{lemma}
+\label{excl:geometry-rows}
+For almost every decorated pentagon of the strict counterexample,
+\begin{equation}
+ 1200000b+634200R_*\geq101 .
+ \label{excl:geometry-strong}
+\end{equation}
+Let \(W_z=\sum_{0\leq i<j\leq4} z(r_ir_j)\),
+\(\overline S=\mathbb E[\sum_i z(xr_i)\mid\text{five decorated roots}]\),
+and let \(F\) be the sum of \(z_ez_{e'}\) over unordered pairs of root
+edges of different colors with a common endpoint. Put
+\(\xi=101/1268400\). The following two rows also hold.
+\[
+ \overline S+\frac{1+\xi}{2}W_z\geq1+\xi,\qquad
+ \overline S+\frac{1+\xi}{2}W_z-\frac{1+\xi}{5}F\geq1+\xi.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose \(x,y\) belong to the same clone class and their edge has
+color \(C\). The template has exactly two \(C\)-neighbors of that
+class, and both roots are \(C\)-neighbors of both \(x\) and \(y\).
+Average the two triangle-cover inequalities. The sum of their
+four attachment weights is at most \(R(x)+R(y)\), whence
+\[
+ z(xy)\geq1-\frac12(R(x)+R(y)).
+\]
+For \(i\ne j\), there is a unique \(k=k(i,j)\) for which
+\(c(i,k)=c(j,k)\ne c(i,j)\). Explicitly,
+\(k(i,i\pm1)=i\mp2\) and \(k(i,i\pm2)=i\pm1\).
+For fixed \(i\), the four roots \(k(i,j)\) as \(j\ne i\) are
+distinct. A wrong edge \(xy\) between classes \(i,j\) therefore
+satisfies \(z(xy)\geq1-z(xr_k)-z(yr_k)\).
+In ordered-edge units the integrated internal weight is at least
+\(\sum_i a_i^2-a_{\max}R_*\). The integrated error relative to
+weight 1 on the wrong cross edges is at most \(2a_{\max}R_*\).
+For example, the contribution from the \(x\)-attachment terms is
+bounded by summing \(a_jz(xr_{k(i,j)})\leq
+a_{\max}z(xr_{k(i,j)})\) over \(j\ne i\) and integrating over
+\(x\) in class \(i\). The \(y\)-attachment terms have the same bound.
+
+The total padded weight is \(1/5\). Thus the unordered mass of the
+wrong edges between clone classes is at most
+\[
+ \tfrac12\left(\tfrac15-\sum_i a_i^2+3a_{\max}R_*\right)
+ \leq \frac b5-\frac{b^2}{10}+\frac32 a_{\max}R_*,
+\]
+using \(\sum_i a_i^2\geq (1-b)^2/5\). Assign each remaining point to
+the class that minimizes its wrong cross edges to clone points.
+Averaging over the five choices, any fixed clone neighbor
+contributes a wrong cross edge in exactly two choices. Thus the
+new wrong edges to clone points cost at most \(2b(1-b)/5\), and
+edges between two reassigned points cost at most \(b^2/2\).
+The sum is at most \(3b/5+(3/2)a_{\max}R_*\).
+
+Here are the precise bounds that put the resulting partition in
+Theorem~\ref{struct:local-packing}. Put \(A=0.2114\),
+\(\delta=0.0000505\), and suppose
+\[
+ G=\tfrac35 b+\tfrac32 A R_*\leq\delta.
+\]
+Let \(T_c=\sum_i(a_i-(1-b)/5)^2\). The internal-weight inequality
+gives \(T_c\leq 2b/5-b^2/5+a_{\max}R_*\).
+First use \(a_{\max}\leq1\) and \(A\leq1\) to get
+\(T_c\leq 2G/(3A)\). Five centered coordinates of sum zero obey
+\(|a_i-(1-b)/5|\leq\sqrt{4T_c/5}\), by Cauchy--Schwarz on the
+other four coordinates. Since
+\(A(A-1/5)^2>(8/15)\delta\), it follows that \(a_{\max}<A\).
+Substituting this bound gives
+\(T_c\leq2\delta/3-b^2/5\). Adding the reassigned points changes any
+coordinate's deviation from \(1/5\) by at most \(b\). Hence the
+final deviations are at most
+\[
+ \sqrt{8\delta/15}+5\delta/3<0.0053.
+\]
+The final wrong mass is at most \(G\leq\delta\).
+If the claimed row \eqref{excl:geometry-strong} fails, then
+\(G<\delta\), since multiplication of \(G\) and \(\delta\) by
+\(2000000\) gives exactly the two sides of that row.
+
+For clarity, these integral bounds give an ordinary finite
+partition as follows. For almost every fixed set of five
+decorated roots, the attachment and cover conditions just used
+hold almost surely upon each finite independent extension, by
+conditioning and a countable intersection. The clone indicators
+and their \(R\)-values obey the law of large numbers. The empirical
+weights and cross-edge counts also converge in probability to the
+conditional quantities: two summands on disjoint pairs of outside
+vertices depend on disjoint outside seeds conditional on the
+roots, and only \(O(n^3)\) of the \(O(n^4)\) pairs of summands
+share a vertex. The two original empirical fees converge to \(t\)
+because the edges between outside vertices retain the original law.
+The reassignment can be made separately in each finite sample.
+Consequently a strict failure of \eqref{excl:geometry-strong}
+would give arbitrarily large ordinary graphs with the strict
+partition bounds above and with both original cover sums
+\((t/2+o(1))n^2\). Theorem~\ref{struct:local-packing} supplies
+a one-color fractional packing of mass \(n^2/20-O(n)\).
+Weak duality on the very same original cover contradicts \(t<1/10\).
+
+For the other two inequalities, call a pair of distinct root edges
+allowed if it is omitted from \(F\), and let \(Q\) be the maximum
+of \(z_e+z_{e'}\) over allowed pairs. A root edge \(r_ir_j\) is a
+partner of \(x\) if \(x,r_i,r_j\) is monochromatic. Two partners
+cannot be a pair counted by \(F\), because they would require
+different colors at the same attachment. For a clone vertex,
+the partners form a two-edge star centered at its clone root.
+For a nonclone vertex they contain two disjoint edges. To see the
+classification, let \(A_x\) be the set of red attachments and use
+color interchange to assume \(|A_x|\leq 2\). Partners are red
+edges induced by \(A_x\) and blue edges induced by its complement.
+For \(|A_x|\leq1\) the latter contain a matching of size two
+(a five-cycle or a four-vertex path). If \(|A_x|=2\) and its
+vertices are red adjacent, their red edge and a blue edge of the
+complement are disjoint. A blue edge exists there because three
+vertices cannot form a red triangle in the template. Otherwise
+the two red attachments are the red neighbors of a unique root
+\(i\), and \(x\) is a clone of \(i\). In this case the only
+partners are the blue star from \(i\) to its two blue neighbors.
+
+Write \(S(x)=\sum_i z(xr_i)\). Two disjoint partners give
+\(S(x)\geq 2-Q\) for a nonclone vertex. The two star cover
+inequalities give \(2S(x)-R(x)\geq2-Q\) for a clone vertex.
+the center attachment occurs twice in their sum, each of the
+two others once, and the remaining attachments have nonnegative
+weight. Set \(\eta=Q/2\in[0,1]\).
+Integration yields
+\[
+ \overline S\geq(1-\eta)(1+b)+R_*/2
+ \geq(1-\eta)(1+b+R_*/2).
+\]
+As \(1200000\leq1268400\), \eqref{excl:geometry-strong}
+implies \(b+R_*/2\geq\xi\). Thus
+\(\overline S+(1+\xi)Q/2\geq1+\xi\), including \(Q=2\).
+
+Finally \(Q\leq W_z-2F/5\). For any allowed pair \(P\), it
+suffices to show \(2F\leq5\sum_{e\notin P}z_e\). Set the
+two weights of \(P\) to 1, which can only increase the left
+side. The resulting difference is separately affine in the
+other eight weights, so it suffices to set those weights to
+0 or 1. The conflict graph on red and blue edges is
+\(K_{5,5}\) with a perfect matching removed, because each edge
+meets four edges of the opposite color. If \(r\) additional
+weights are 1, the conflict count for \(r=1,\ldots,8\) is
+at most \(\lfloor (r+2)^2/4\rfloor-\max(0,r+2-5)\), respectively
+\(2,4,6,8,10,13,16,20\). The first term bounds all red--blue
+pairs, and the second counts a lower bound for missing matching
+pairs whose two endpoints are selected. For \(r=0\) the count
+is zero since \(P\) is allowed. Each bound is at most \(5r/2\),
+which proves the box inequality. Substitute it into the bound
+with \(Q\), and use \(Q\leq W_z\) for the first of the two rows.
+\end{proof}
+
+The geometry rows are conditional expectations with one outside
+vertex. More explicitly, the first nonpositive row in the
+verifier is the conditional expectation of
+\[
+ 101-1200000\mathbf 1_{\{x\text{ has no clone class}\}}
+       -634200\mathbf 1_{\{x\text{ in a clone class}\}}R(x).
+\]
+For the normalized row use the negative of
+\(S(x)+(1+\xi)W_z/2-(1+\xi)\). For the conflict row add
+\((1+\xi)F/5\) to this negative. Multiplying by a nonnegative
+function of the five fixed roots preserves the inequality.
+The linear tests used are \(1\), the red and blue sums of root
+weights, the red and blue sums of \(1-z_e\), and the sum of
+\(1-z_e\) over all ten root edges. Products of two box factors
+\(z_e\) or \(1-z_e\) give the cubic geometry rows. If \(H\) denotes
+the negative of the displayed nonpositive geometry variable,
+then the expectation of \(H(\ell(\mathbf z))^2\) on the pentagon
+event is nonnegative for every affine function \(\ell\) of the
+ten root weights. This gives the geometry-weighted cubic Gram
+rows, since conditional on the roots the square is fixed.
+
+\subsection{A lower variance bound}
+\label{excl:lower-variance}
+
+We first give a finite statement about a partial two-coloring.
+All its edges inherit their colors from the original complete
+graph on \(n\geq1\) vertices. Its normalized density is
+\(p=2|E(L)|/n^2\).
+
+\begin{lemma}
+\label{excl:greedy-pentagon}
+Suppose the partial graph \(L\) contains no monochromatic triangle,
+and let \(\varepsilon=4/5-p<1/20\). There are five roots forming a
+pentagon, greedy classes of masses \(a_i\), and good subsets of
+masses \(g_i\leq a_i\). Setting
+\(T=\sum_i(a_i-1/5)^2\) and \(b=1-\sum_i g_i\), we have
+\begin{gather}
+ T\leq\varepsilon,\qquad
+ b\leq\sum_i(x_i-a_i)\leq\frac{\varepsilon-T}{\min_i a_i},
+ \qquad \min_i a_i\geq\frac15-\sqrt{\frac{4T}{5}}.
+ \label{excl:greedy-budget}
+\end{gather}
+where \(x_i=1-d_L(r_i)/n\).
+There is no edge of \(L\) within a good class, and every edge of
+\(L\) between good classes has the template color.
+\end{lemma}
+
+\begin{proof}
+The graph \(L\) is \(K_6\)-free. In a two-colored \(K_6\), a vertex
+has three neighbors in one color. Either a pair of these neighbors
+is joined in that color, or the three neighbors form a triangle in
+the other color. Starting with all vertices, repeatedly choose in
+the current common neighborhood a root of maximum global \(L\)
+degree, and intersect the current set with its neighborhood.
+The roots form a clique of size \(r\leq5\). The sets of vertices
+discarded at the successive choices partition the vertex set. Denote them by \(A_i\), with \(a_i=|A_i|/n\). Membership in \(A_i\)
+means the first missing root is \(i\), with loops counted as
+missing. Then \(a_i\leq x_i\) and every vertex of \(A_i\) has
+degree at most \(d_L(r_i)\). Hence
+\[
+ \frac15+\varepsilon=1-p\geq\sum_i a_i x_i
+                   \geq\sum_i a_i^2\geq\frac1r.
+\]
+This gives \(r=5\), \(T\leq\varepsilon\), and
+\(\sum_i a_i(x_i-a_i)\leq\varepsilon-T\).
+Moreover \(|a_i-1/5|\leq\sqrt{4T/5}\) by Cauchy--Schwarz on the
+four other coordinates. This lower bound on \(a_i\) is positive
+since \(T\leq\varepsilon<1/20\).
+Every vertex misses at least one root. A good vertex misses
+exactly one root, and \(G_i\) consists of good vertices that
+miss \(i\). Thus \(G_i\subseteq A_i\).
+The mean number of additional missing roots is
+\(\sum_i(x_i-a_i)\), and bounds the mass \(b\) of nongood
+vertices.
+
+Each root in the five-clique has at most two neighbors of each
+color, by the same three-neighbor argument as above. Hence each
+color is a five-cycle. A good point can replace its missing root
+to give another five-clique with no monochromatic triangle.
+Each color on the other four roots is a path. The replacement
+must join the two endpoints of the red path in red, to give all
+vertices red degree two. This proves that its four attachment
+colors agree with those of its missing root. If two vertices
+in one good class had an edge of \(L\), a root of the same color
+would furnish a monochromatic triangle. If an \(L\) edge between
+good classes were wrong, the unique opposite-color common root
+from the proof of Lemma~\ref{excl:geometry-rows} would give the
+same contradiction.
+\end{proof}
+
+\begin{lemma}
+\label{excl:partial-stability}
+If \(L\) has no monochromatic triangle and \(p\geq 4/5-1/37600\),
+the original coloring has a pentagonal partition with part
+deviations less than \(0.0053n\) and fewer than \(0.0000505n^2\)
+wrong cross edges.
+\end{lemma}
+
+\begin{proof}
+Use the preceding lemma. Write \(E=1/37600\) and put
+\begin{gather*}
+ v=0.0047,\quad a=1/5+v,\quad d_0=1/5-v,\quad B=0.00014,\\
+ s_0=d_0-B,\quad \rho=0.0065,\quad c_*=0.7.
+\end{gather*}
+The estimates \(v^2>4E/5\) and \(E/d_0<B\) give
+\(|a_i-1/5|<v\), \(b\leq\sum_i(x_i-a_i)<B\), and
+\(s_0\leq g_i\leq a\).
+
+We describe how to assign the nongood points. For a vertex \(x\)
+in greedy class \(A_i\), let \(M(x)\) be its set of missing roots
+and \(d(x)=d_L(x)/n\). Define the nonnegative charge
+\[
+ C(x)=\sum_{j\in M(x)\setminus\{i\}}a_j+d(r_i)-d(x).
+\]
+Its mean is
+\(\sum_i a_i(x_i-a_i)+\sum_i a_i(1-x_i)-p
+ =1-p-\sum_i a_i^2=\varepsilon-T\).
+A nongood point has \(C(x)\geq d_0\).
+In unordered units, with loops each counted as half of a missing
+edge, the total missing mass of \(L\) is
+\(1/10+\varepsilon/2\). Inside the good classes it is exactly
+\(\sum_i g_i^2/2\). Thus the missing mass between good classes
+is at most \(\varepsilon/2+b/5\), by
+\(\sum_i g_i^2\geq (1-b)^2/5\).
+
+For each nongood \(x\), label class \(G_j\) by a color if
+\(x\) has at least \(\rho n\) neighbors of that color in \(G_j\)
+through edges of \(L\). Two classes cannot both carry a common
+label equal to their template edge color. The two corresponding
+neighbor sets would then have no \(L\) edges across them, by
+Lemma~\ref{excl:greedy-pentagon}, and would account for
+at least \(\rho^2\) missing mass. This contradicts
+\(\rho^2>E/2+B/5\).
+If at least four classes have labels, exactly four have labels. Indeed, five classes with a label each would give a two-colored
+\(K_6\) with no monochromatic triangle, using the template and
+any choice of one label per class. In the four-class case,
+the uniqueness of the legal five-cycle extension shown in
+Lemma~\ref{excl:greedy-pentagon} implies that all four labels
+are unique and are the prescribed colors of the missing class.
+Assign \(x\) to that missing class. Let \(M_x\) be the number
+of wrong cross edges to good points after this assignment,
+divided by \(n\), and \(D_x\) the number of missing \(L\) edges
+to good points divided by \(n\). The wrong cross edges that are
+in \(L\) account for at most \(4\rho\). The wrong cross edges
+outside \(L\) are canceled in \(M_x-D_x\). There are at least
+\(s_0-2\rho\) missing edges, in normalized units, to the class
+of assignment. Hence
+\[
+ \frac15+M_x-D_x\leq \frac15+6\rho-s_0<c_*d_0 .
+\]
+
+If at most three classes have labels, \(x\) has at most
+\((3a+4\rho)n\) neighbors through \(L\) among all good points.
+Indeed a labeled class contributes at most \(an\), and each
+unlabeled class contributes at most \(2\rho n\), with
+\(a\geq2\rho\). Assign \(x\) to a class minimizing wrong cross
+edges to good points. Averaging over the five assignments gives
+\(M_x\leq 2(1-b)/5\), while \(D_x\geq1-b-3a-4\rho\).
+Also \(x_i\leq a_i+\sum_j(x_j-a_j)\), so the root degree
+minus that of \(x\) is at least
+\(\ell=1-a-B-(3a+4\rho+B)>0\). The comparison in this case is
+\[
+ \frac15+M_x-D_x
+ \leq \frac15+3a+4\rho-\frac35(1-B)<c_*(d_0+\ell).
+\]
+All comparisons in the last two cases are rational. In particular
+\(\ell=0.15492\), the first left bound is \(0.04384\)
+and \(c_*d_0=0.13671\), and the second left bound is
+\(0.240184<c_*(d_0+\ell)=0.245154\).
+Thus either assignment gives \(1/5+M_x-D_x\leq c_*C(x)\).
+
+To total the wrong edges, start with the missing mass
+\(1/10+\varepsilon/2\), subtract the internal good mass
+\(\sum_i g_i^2/2\), and subtract the missing mass on
+good--nongood and nongood--nongood pairs. This bounds the
+wrong edges between good classes. Add the wrong edges
+from the assignments to good points, and bound the wrong
+edges between nongood points by \(b^2/2\). Dropping the
+nonpositive missing mass on nongood--nongood pairs and using
+\(\sum_i g_i^2\geq(1-b)^2/5\) gives at most
+\[
+ \frac{\varepsilon}{2}+\frac25b^2+
+ \mathbb E\bigl[\mathbf 1_{\{x\text{ nongood}\}}
+                    (1/5+M_x-D_x)\bigr]
+ \leq (1/2+c_*)E+\frac25 B^2<0.0000505 .
+\]
+The final part sizes change from the greedy sizes by at
+most \(Bn\) each, and \(v+B=0.00484<0.0053\).
+\end{proof}
+
+\begin{lemma}
+\label{excl:variance-lower}
+The padded cover in a strict counterexample satisfies
+\(V_z\geq 1/75200\).
+\end{lemma}
+
+\begin{proof}
+For an ordinary finite sample, choose \(\alpha\) uniformly from
+\((0,1/3)\) and independently choose a random bipartition
+by tossing a fair coin for each vertex. Keep all edges of weight
+less than \(\alpha\). Of the edges with weight in
+\([\alpha,(1-\alpha)/2]\), keep only the edges across the
+bipartition. A monochromatic triangle in the result that
+contains an edge of the first kind has total weight strictly
+less than \(\alpha+2(1-\alpha)/2=1\), contrary to feasibility.
+A triangle made entirely of edges of the second kind contradicts
+bipartiteness of those edges.
+
+An edge of weight \(z\) has deletion probability
+\[
+ q_{\mathrm{del}}(z)=
+ \begin{cases}
+  3z/2, & 0\leq z\leq 1/3,\\
+  3z-1/2, & 1/3\leq z\leq 1/2,\\
+  1, & 1/2\leq z\leq 1 .
+ \end{cases}
+\]
+For the first interval only \(\alpha\leq z\) can cause
+deletion and then its probability is \(1/2\). In the middle
+interval deletion is certain if \(\alpha>1-2z\), and occurs
+with probability \(1/2\) otherwise. On the last interval
+the weight is above the sampling interval almost surely.
+In each case \(q_{\mathrm{del}}(z)\leq z+2z(1-z)\), since
+the differences are \(z(3/2-2z)\), \(1/2-2z^2\), and
+\((1-z)(2z-1)\), respectively.
+If \(P_n=2\sum_e z_e/n^2\) and \(V_n=2\sum_e z_e(1-z_e)/n^2\),
+some output therefore has density at least
+\(1-1/n-P_n-2V_n\). On samples from the fixed kernel,
+\(P_n\to1/5\) and \(V_n\to V_z\) in probability. If
+\(V_z<1/75200\), arbitrarily large samples with original
+fees tending to \(t\) would admit such an output with density
+greater than \(4/5-1/37600\). Apply
+Lemma~\ref{excl:partial-stability} and
+Theorem~\ref{struct:local-packing} to the original complete
+coloring. The resulting packing contradicts weak duality
+with its original cover \(w\), whose color sums are
+\((t/2+o(1))n^2\).
+\end{proof}
+
+For any unweighted four-vertex color event on vertices disjoint
+from the edge whose weight is measured, its indicator \(I\)
+is independent of that edge. Thus
+\(\mathbb E[I(1-75200z(1-z))]\leq0\). The same inequality
+holds with \(I=1\). These are the localized and unlocalized
+lower variance rows. Section~\ref{sec:certificates} supplies
+the density row \(32347/10^6-\mathbb P(C_5)\leq0\). On
+six vertices it is represented by averaging the five-vertex
+indicator over the six possible omissions.
+
+\subsection{Rooted degree rows and the stationary variance certificate}
+\label{excl:stationary-rows}
+
+Set \(a_0=6197/12500\) and \(k=1-2a_0\). At a vertex let
+\(A=D_R^w\), \(B=D_B^w\), \(e_C=D_C^z-D_C^w\), and
+\(D^z=D_R^z+D_B^z\). By stationarity \(hA+(1-h)B=t\),
+and by Lemma~\ref{excl:first-price} we have \(a_0\leq h\leq1/2\).
+Both \(A,B\) are nonnegative. Therefore
+\[
+ \frac{c_0}{1-a_0}\leq A+B\leq \frac{1/10}{a_0}.
+\]
+The affine padding gives \(0\leq e_R+e_B\leq\Lambda(1-A-B)\).
+In particular,
+\[
+ L:=\frac{c_0}{1-a_0}\leq D^z
+ \leq \Lambda+(1-\Lambda)\frac{1/10}{a_0}=:U_D.
+\]
+Put \(d_1=1-2h\), so \(0\leq d_1\leq k\).
+Expanding the stationarity equation yields the identity
+\[
+ D^z-\frac15=d_1(D_R^z-D_B^z)
+          +(1-d_1)e_R+(1+d_1)e_B-\Delta.
+\]
+Let \(\eta_0=\max\{1/5-2c_0,(1+k)\Lambda\}\).
+The three terms after \(d_1(D_R^z-D_B^z)\) sum to a
+quantity between \(-\eta_0\) and \(\eta_0\). As
+\(|D_R^z-D_B^z|\leq U_D\), this implies
+\[
+ (D^z-1/5)^2-k^2(D_R^z-D_B^z)^2
+ \leq \eta_0(2kU_D+\eta_0).
+\]
+In the actual integer rows these bounds are relaxed outward to
+\[
+ l=\frac{495787}{2500000},\qquad
+ u=\frac{201721}{1000000},\qquad
+ \eta_1=\frac{45329}{10^{12}},
+\]
+where \(l\leq L\), \(u\geq U_D\), and
+\(\eta_1\geq\eta_0(2kU_D+\eta_0)\).
+The four nonpositive pointwise quantities are
+\[
+ l-D^z,\qquad D^z-u,\qquad
+ (D^z-l)(D^z-u),\qquad
+ (D^z-\tfrac15)^2-k^2(D_R^z-D_B^z)^2-\eta_1 .
+\]
+
+For the linear rows one independent attachment edge at the
+root has conditional mean \(D^z\). The test is a five-point
+rooted color flag, optionally multiplied by an internal flag
+edge weight \(z_e\) or \(1-z_e\). For the quadratic rows sample
+two independent attachments at the same root, with weights
+\(v_1,v_2\). Write \(s=1\) if their colors agree and \(s=-1\)
+otherwise. Conditional on the root,
+\(\mathbb E[v_1v_2]=(D^z)^2\) and
+\(\mathbb E[sv_1v_2]=(D_R^z-D_B^z)^2\).
+Thus the two local polynomials whose conditional means are
+the quadratic rows are
+\[
+ lu-\tfrac12(l+u)(v_1+v_2)+v_1v_2,\qquad
+ \tfrac1{25}-\eta_1-\tfrac15(v_1+v_2)+(1-sk^2)v_1v_2.
+\]
+These are multiplied by four-point rooted color indicators
+independent of the two attachment draws given the root.
+All these choices use six vertices in total. The sign \(s\)
+and the degree inequalities are preserved under color reversal.
+
+There are also degree-weighted Gram rows. Condition on three
+fixed vertices for a linear slack, with one distinguished
+degree root. Use one outside vertex to measure the degree
+slack and each of two further vertices to realize an independent
+copy of the same flag vector over the three fixed vertices.
+Optionally include a nonnegative internal marker \(z_e\) or
+\(1-z_e\) on the three roots. For the two quadratic slacks
+use two fixed vertices, two attachment vertices for the
+slack, and two independent flag extensions of the fixed pair.
+For any vector \(\mathbf a\), the product of the two flag
+linear forms has conditional expectation
+\((\mathbf a\cdot \mathbb E[\mathbf F\mid\mathrm{roots}])^2\).
+This factor is independent of the sampled slack given the
+fixed roots. The conditional slack is the negative of one
+of the four nonpositive quantities above, so the conditional
+expectation of the product with the slack is nonnegative.
+Taking its negative supplies a certificate row. The same
+argument with the pentagon and its ten fixed edge weights
+justifies the geometry-weighted squares described above.
+
+The rows of this subsection, the geometry rows, the lower
+variance rows, and the density row are valid at the same
+padded minimizer. Substitution into the six-point certificate
+for \eqref{cert:stationary-variance} gives
+\begin{equation}
+ V_z\leq \frac{219}{125000}.
+ \label{excl:stationary-variance}
+\end{equation}
+More precisely, the data file
+\texttt{certificate\_variance\_station\_001752.json} uses
+target \(15(219/125000)-\sum_{e\subset K_6}(z_e-z_e^2)\).
+The independent integer verifier \texttt{verify\_conditional.py}
+reconstructs the host polynomials, checks the preceding fee
+and variance certificates and the strict price comparison,
+and rechecks the density certificate when the density row
+is used. The exact minimum integer residual is displayed in
+the certificate description in Section~\ref{sec:certificates}.
+
+\section{Excluding the lower price interval}
+\label{excl:support-section}
+
+Assume for contradiction that \(h\leq h_1=2491/5000\).
+Set
+\begin{gather*}
+ q=\frac{h_1}{1-h_1}=\frac{2491}{2509},\qquad
+ d=1-q,\qquad
+ \gamma=2d(3q-2),\\
+ \beta'=\min\left\{\frac13-qd-\frac\gamma2,\,
+                           \frac49-2qd-\gamma\right\}.
+\end{gather*}
+The cap gives \(w\leq q\) on blue edges. Here \(q>9/10\),
+\(0<d<1/10\), \(\gamma>0\), and \(0<\beta'<1/3\).
+All weights in this section are those of the original cover
+unless the padded weight is explicitly indicated.
+
+\subsection{Two uses of the same blue excess}
+\label{excl:tight-blue}
+
+Let \(H_C=\mathbb P(\chi=C,\ w\geq1/3)\) and
+\(V_C=\mathbb E[\mathbf 1_C w(1-w)]\) for \(C\in\{R,B\}\).
+Define the effective blue support
+\[
+ s=\mathbb E[\mathbf 1_B\min(w/d,1)] .
+\]
+Write \(k_T\) for the number of edges of weight at least \(1/3\)
+in a tight triangle. Such a triangle always has \(k_T\geq1\).
+If \(k_T\geq2\), no weight exceeds \(2/3\). The maximum square
+sum on the corresponding capped simplex is \(5/9\), so
+\(\sum f(w_e)\geq4/9\) for \(f(u)=u(1-u)\).
+If \(k_T=3\), the three weights are \(1/3\), giving
+\(\sum f(w_e)=2/3\). Thus a red tight triangle has
+\(\sum f(w_e)\geq(k_T-1)/3\).
+
+In a blue tight triangle let
+\(E_T=\sum_e \min(w_e/d,1)-2\).
+The clipped sum is concave on the simplex with cap \(q\),
+and is 2 at every vertex \((q,d,0)\) or its permutation.
+Thus \(0\leq E_T\leq1\). We claim the joint inequality
+\begin{equation}
+ \sum_e f(w_e)-2qd\geq \gamma E_T+\beta'(k_T-1).
+ \label{excl:blue-joint}
+\end{equation}
+For \(k_T=1\), let \(m\) be the maximum weight.
+Since \(m\geq 1/3>d\), the clipped sum is at most
+\(1+(1-m)/d\), so \(E_T\leq(q-m)/d\).
+If \(m\geq 2q-1\), the two other weights sum to \(1-m\).
+Their square sum is at most \((1-m)^2\), so
+\[
+ \sum_e f(w_e)-2qd
+ \geq 2m(1-m)-2qd
+ =2(q-m)(q+m-1)
+ \geq 2(q-m)(3q-2)\geq\gamma E_T .
+\]
+If \(m\leq2q-1\), the smaller cap \(2q-1>1/2\) yields
+\(\sum_e f(w_e)\geq2(2q-1)(2-2q)=2qd+\gamma\),
+which suffices since \(E_T\leq1\).
+For \(k_T=2\), use \(\sum f(w_e)\geq4/9\) and
+\(\gamma+\beta'\leq4/9-2qd\).
+For \(k_T=3\), use \(\sum f(w_e)=2/3\) and
+\(\gamma+2\beta'\leq2/3-2qd\).
+
+Set \(X_R=V_R\), \(X_B=V_B-2qdt\), and \(Y=\gamma(s-2t)\).
+The tests \(f(u)\), \(\mathbf 1_{\{u\geq1/3\}}\) and
+\(\min(u/d,1)\) are bounded Borel functions vanishing at
+zero, so \eqref{eq:tight-marginals} applies to all three.
+Integrating the red bound and \eqref{excl:blue-joint}, and
+using \(\int E_T\,d\tau_B\geq0\), gives
+\[
+ X_R\geq0,\quad 0\leq Y\leq X_B,\quad
+ H_R\leq t+3X_R,\quad H_B\leq t+(X_B-Y)/\beta'.
+\]
+In the inequality \(Y\leq X_B\) we used \(k_T\geq1\) on
+the support of the blue tight measure.
+By \eqref{excl:transfer} and \eqref{excl:stationary-variance},
+\[
+ X_R+X_B\leq X:=
+   \frac{219}{125000}+\frac15-2c_0-2qdc_0.
+\]
+Consequently \(0\leq Y\leq X\). Since \(\beta'<1/3\) and
+\(t<1/10\), we obtain
+\begin{equation}
+ H_R+H_B-\tfrac15\leq e:=\frac{X-Y}{\beta'},\quad
+ H_R\leq\tfrac1{10}+3(X-Y),\quad
+ s\leq\tfrac15+Y/\gamma.
+ \label{excl:joint-budget}
+\end{equation}
+
+\subsection{The finite matching bound}
+\label{excl:product-matching}
+
+In a finite sample, let \(L\) consist of the edges with
+\(w<1/3\), keeping their original colors. Feasibility gives
+no monochromatic triangle in \(L\). The empirical ordered
+densities of the events defining \(H_R,H_B\) and of the
+statistic defining \(s\) converge to the corresponding
+kernel quantities. For example, the variance of each
+empirical mean is \(O(1/n)\) because two disjoint edges
+are independent and the summands are bounded. This argument
+works for the indicator at the threshold \(1/3\), including a
+possible atom there.
+For each chosen finite sample the deficiency in
+Lemma~\ref{excl:greedy-pentagon} satisfies
+\[
+ \varepsilon_n
+ =\frac{2}{n^2}|\{e:w_e\geq1/3\}|-\frac15+\frac1n .
+\]
+Its limit is at most \(e\) by \eqref{excl:joint-budget}.
+For these parameters \(e\leq X/\beta'<1/20\) by direct
+rational comparison.
+Thus, for arbitrarily large samples realizing the limits,
+Lemma~\ref{excl:greedy-pentagon} gives five good sets \(G_i\)
+inside greedy classes \(A_i\). Pass to a subsequence along
+which the finitely many class and edge statistics converge.
+Write \(a_i,g_i,b,T\) for the resulting masses and deviation
+parameter, using the notation of the lemma. We have
+\begin{equation}
+ T\leq e,\qquad
+ b\leq\frac{e-T}{1/5-\sqrt{4T/5}},\qquad
+ \sum_i g_i=1-b,\qquad g_i\leq a_i .
+ \label{excl:greedy-limit}
+\end{equation}
+The eventual estimates below ensure that these good masses
+are positive. The following argument can also be made in
+each finite sample by omitting empty good classes from
+the matching construction.
+
+Use the blue cycle as the template for neighboring pairs
+in the next sums. In an individual finite sample write
+\(G_i^B\) for the blue graph induced by \(G_i\) and let
+\(p_i=2|E(G_i^B)|/|G_i|^2\) be its ordered internal blue
+density. For a neighboring pair \(i,j\), define a function
+on \(G_i\times G_j\) by
+\[
+ \ell(u,v)=
+ \begin{cases}
+   \min(w(uv)/d,1),& uv\text{ is blue},\\
+   1,&uv\text{ is red}.
+ \end{cases}
+\]
+This is a fractional vertex cover of the Cartesian product
+\(G_i^B\square G_j^B\), whose edges change one coordinate along
+an edge of the corresponding factor. For example, if \(uu'\)
+is blue inside \(G_i\), then for any \(v\in G_j\) we have
+\(\ell(u,v)+\ell(u',v)\geq1\). If either cross edge is red,
+its term is 1. If both are blue, the cover inequality together
+with \(w(uu')\leq q\) gives \(w(uv)+w(u'v)\geq d\), which
+implies the clipped inequality. The second coordinate is
+identical.
+
+Give every edge of \(G_i^B\) fractional matching weight
+\(1/|G_i|\). At a vertex \(u\) its matching load is
+\(l_i(u)=d_{G_i^B}(u)/|G_i|\leq1\), with mean \(p_i\).
+Place this matching in every first-coordinate fiber of
+the product, that is, on \(G_i\times\{v\}\) for each \(v\).
+On \(\{u\}\times G_j\),
+place the analogous matching of \(G_j^B\) scaled by
+\(1-l_i(u)\). The final load at \((u,v)\) is
+\(l_i(u)+(1-l_i(u))l_j(v)\leq1\), and the mean remaining
+capacity is \((1-p_i)(1-p_j)\). The total matching mass is
+therefore
+\[
+ \tfrac12|G_i||G_j|\bigl[1-(1-p_i)(1-p_j)\bigr].
+\]
+Multiplying the vertex-cover inequalities by the matching
+weights and summing gives
+\(\sum_{u,v}\ell(u,v)\) at least this mass, by the load
+bound at every vertex. In ordered-edge units the effective
+blue mass between \(G_i,G_j\) is thus at least
+\(g_i g_j[1-(1-p_i)(1-p_j)]\) minus the ordered mass of
+red edges between them.
+
+Write \(\alpha_i=g_i(1-p_i)\) and \(S=\sum_i\alpha_i\),
+passing to the class-statistic limits described above.
+All edges inside a good class have weight at least \(1/3\),
+as do red edges between blue-template neighboring classes.
+The effective support of an internal blue edge is 1 since
+\(d<1/3\). The two collections of red edges just listed
+are disjoint and together have ordered mass at most \(H_R\).
+In the limit the internal blue mass is
+\(\sum_i g_i^2\) minus the internal red mass. The only
+diagonal error in the finite expression is at most \(1/n\).
+It follows that
+\begin{align}
+ s
+ &\geq \sum_i g_i^2+\sum_{ij\in C_5}g_i g_j
+               -H_R-\sum_{ij\in C_5}\alpha_i\alpha_j \notag\\
+ &\geq \frac25(1-b)^2-H_R-\frac{S^2}{4}.
+ \label{excl:s-lower}
+\end{align}
+Indeed the first two terms in the first line sum to
+\(\tfrac12\sum_{ij\in C_5}(g_i+g_j)^2\), and
+\(\sum_{ij\in C_5}(g_i+g_j)=2(1-b)\). For the last term,
+if two nonadjacent vertices have positive masses, move their
+combined mass to the vertex with greater sum of adjacent
+masses. The cycle-edge product sum cannot decrease, and
+the number of positive masses drops. After finitely many
+such moves the support is a clique on at most two vertices,
+where the product sum is at most \(S^2/4\).
+
+Set \(\mu=(1-b)/5\) and \(\Gamma=\sum_i(g_i-\mu)^2\).
+The difference of the centered vectors of the \(a_i\)'s
+and \(g_i\)'s has coordinates \(b_i-b/5\), where
+\(b_i=a_i-g_i\geq0\) and \(\sum_i b_i=b\).
+As \(\sum_i(b_i-b/5)^2\leq 4b^2/5\), the Euclidean triangle
+inequality gives
+\begin{equation}
+ \Gamma\leq(\sqrt T+\sqrt{4/5}\,b)^2 .
+ \label{excl:gamma}
+\end{equation}
+Moreover \(\sum_i g_i\alpha_i\) is the limiting internal
+red mass, so
+\(\sum_i\alpha_i^2\leq\sum_i g_i\alpha_i\leq H_R\)
+using \(0\leq \alpha_i\leq g_i\). Centering \(\alpha_i\)
+by \(S/5\), Cauchy--Schwarz gives
+\begin{equation}
+ H_R \geq \mu S-\sqrt{\Gamma(H_R-S^2/5)} .
+ \label{excl:root-bound}
+\end{equation}
+
+\subsection{Exact rational comparison}
+\label{excl:interval-comparison}
+
+If \(R\geq H_R\), \(G\geq\Gamma\), and \(0<M\leq\mu\),
+then \eqref{excl:root-bound} gives
+\(MS-R\leq\sqrt{G(R-S^2/5)}\).
+Here \(R-S^2/5\geq0\) follows from the bound on
+\(\sum_i\alpha_i^2\). If \(MS>R\), squaring and solving
+the resulting quadratic yields
+\begin{equation}
+ S\leq
+ \frac{MR+\sqrt{GR(M^2+G/5-R/5)}}{M^2+G/5}.
+ \label{excl:quadratic-bound}
+\end{equation}
+If \(MS\leq R\) and \(5M^2>R\), the same formula still
+bounds \(S\). Indeed the squared inequality holds at
+\(S=R/M\), because its left square vanishes and
+\(R-R^2/(5M^2)\geq0\). The larger root of the
+quadratic is therefore at least \(R/M\).
+The checked boxes all have \(5M^2>R\).
+
+The interval computation uses \(X\) from
+\eqref{excl:joint-budget}, together with the exact \(q,d,
+\gamma,\beta'\) defined above. Partition the square
+\((Y/X,T/e)\in[0,1]^2\) into closed boxes with endpoints
+multiples of \(1/N\), \(N=100\), taking a normalized coordinate
+to be zero when its defining denominator is zero.
+Here \(X>0\) by direct substitution, and \(T=0\) when \(e=0\).
+The values used are
+\[
+ X=\frac{208350822931}{629508100000000},\qquad
+ \gamma=\frac{88380}{6295081},\qquad
+ \beta'=\frac{6027997}{18885243}.
+\]
+For a nonnegative rational \(x=A/B\), \(B>0\), let
+\(\rho_{12}(x)\) be the smallest integer multiple of \(10^{-12}\)
+at least \(\sqrt x\). Compute it by setting
+\(m=\lfloor\sqrt{\lfloor 10^{24}A/B\rfloor}\rfloor\)
+and taking \(m/10^{12}\) when \(m^2B=10^{24}A\) and
+\((m+1)/10^{12}\) otherwise.
+
+On box \((j,k)\), \(0\leq j,k<N\), form the following
+quantities in the order displayed.
+\[
+\begin{array}{lll}
+ Y_+=X(j+1)/N,
+     & X_+=X(N-j)/N,
+     & e_+=X_+/\beta',\\[1mm]
+ T_+=e_+(k+1)/N,
+     & D=1/5-\rho_{12}(4T_+/5),
+     & B_+=e_+(N-k)/(ND),\\[1mm]
+ M=(1-B_+)/5,
+     & G=(\rho_{12}(T_+)+\rho_{12}(4/5)B_+)^2,
+     & R=1/10+3X_+,\\[1mm]
+ A_*=M^2+G/5,
+     & S_+=(MR+\rho_{12}(GR(A_*-R/5)))/A_* . &
+\end{array}
+\]
+The rational checks are \(e_+<1/20\), \(D> B_+\geq0\),
+\(5M^2>R\), and the strict inequality below.
+The first check justifies the use of the finite greedy
+lemma. The bounds \(T\leq T_+\) and
+\(e-T\leq e_+(N-k)/N\) give \(b\leq B_+\) by
+\eqref{excl:greedy-limit}. They also give
+\(g_i\geq a_i-b\geq D-B_+>0\).
+Thus the choices of \(M,G,R\) satisfy
+\(\mu\geq M>0\), \(\Gamma\leq G\), and \(H_R\leq R\)
+by \eqref{excl:gamma} and \eqref{excl:joint-budget}.
+Equation~\eqref{excl:quadratic-bound} gives \(S\leq S_+\).
+The pointwise bounds on \(s\) now imply
+\[
+ \frac25(1-B_+)^2-R-\frac{S_+^2}{4}
+       \ \leq\ s\ \leq\ \frac15+\frac{Y_+}{\gamma}.
+\]
+For every one of the \(100^2\) boxes the left bound
+minus the right bound is strictly greater than
+\(255069/20000000\). The supplied exact-arithmetic verifier
+\texttt{verify\_effective\_support.py} recomputes these
+quantities with the joint option, \(h_1=2491/5000\),
+variance bound \(219/125000\), and \(N=100\).
+The two-coordinate cover of the
+unit square and the outward square-root formula above
+specify the computation using only integers and fractions.
+
+\begin{theorem}
+\label{excl:effective-support}
+At a balanced global minimizer of common fee \(t<1/10\),
+the red price in the orientation \(h\leq1/2\) satisfies
+\(h>2491/5000\).
+\end{theorem}
+
+\begin{proof}
+The supposition \(h\leq2491/5000\) leads to the joint
+budget \eqref{excl:joint-budget} for the original cover.
+Its actual statistics determine at least one of the
+checked boxes. In that box the effective support \(s\)
+must satisfy the two bounds just derived, whose difference
+is strictly positive in the opposite direction.
+\end{proof}
+
+
+
+

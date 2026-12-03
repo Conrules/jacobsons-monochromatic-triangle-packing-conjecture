@@ -1,0 +1,335 @@
+[
+  {
+    "parameters": [
+      "0.001",
+      "0.000034",
+      "0.01126",
+      "0.00360"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "383/50000",
+      "crude_limit_below_gamma": "146969/2500000000",
+      "refined_exceptional_bound": "7/125000000",
+      "minimum_good_part": "977/5000",
+      "easy_three_part_bound": "1477/7500",
+      "reserve_denominator": "5119/30000",
+      "easy_packing": "38371/5000000",
+      "reserve_zero": "4/5119",
+      "payment_zero": "325551207/16274719450",
+      "reserve_H": "172316/5177123",
+      "payment_H": "36758307/16274719450"
+    }
+  },
+  {
+    "parameters": [
+      "0.002",
+      "0.0000302",
+      "0.01061",
+      "0.00339"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "361/50000",
+      "crude_limit_below_gamma": "521721/10000000000",
+      "refined_exceptional_bound": "437/20000000000",
+      "minimum_good_part": "19461/100000",
+      "easy_three_part_bound": "29461/150000",
+      "reserve_denominator": "51383/300000",
+      "easy_packing": "182309/25000000",
+      "reserve_zero": "71/102766",
+      "payment_zero": "38668363384/2047038466005",
+      "reserve_H": "5362836/172158493",
+      "payment_H": "4252366399/2047038466005"
+    }
+  },
+  {
+    "parameters": [
+      "0.00317",
+      "0.000026",
+      "0.00984",
+      "0.00315"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "669/100000",
+      "crude_limit_below_gamma": "1751/39062500",
+      "refined_exceptional_bound": "139/4000000000",
+      "minimum_good_part": "2421/12500",
+      "easy_three_part_bound": "3671/18750",
+      "reserve_denominator": "17203/100000",
+      "easy_packing": "68440199/10000000000",
+      "reserve_zero": "29/51609",
+      "payment_zero": "42421836373/2418582486240",
+      "reserve_H": "821267/28612992",
+      "payment_H": "545707631/302322810780"
+    }
+  },
+  {
+    "parameters": [
+      "0.004",
+      "0.000023",
+      "0.00930",
+      "0.00294"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "159/25000",
+      "crude_limit_below_gamma": "4049/100000000",
+      "refined_exceptional_bound": "101/5000000000",
+      "minimum_good_part": "9653/50000",
+      "easy_three_part_bound": "14653/75000",
+      "reserve_denominator": "8633/50000",
+      "easy_packing": "163663/25000000",
+      "reserve_zero": "21/17266",
+      "payment_zero": "26902900652/1606896153205",
+      "reserve_H": "23916/874483",
+      "payment_H": "3177695267/1606896153205"
+    }
+  },
+  {
+    "parameters": [
+      "0.00425",
+      "0.0000224",
+      "0.00914",
+      "0.00293"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "621/100000",
+      "crude_limit_below_gamma": "96849/2500000000",
+      "refined_exceptional_bound": "351/4000000000",
+      "minimum_good_part": "9641/50000",
+      "easy_three_part_bound": "14641/75000",
+      "reserve_denominator": "51811/300000",
+      "easy_packing": "2572227/400000000",
+      "reserve_zero": "16/51811",
+      "payment_zero": "8728618686/534920810155",
+      "reserve_H": "1424781/54066728",
+      "payment_H": "847249776/534920810155"
+    }
+  },
+  {
+    "parameters": [
+      "0.005",
+      "0.0000198",
+      "0.00864",
+      "0.00274"
+    ],
+    "positive_margins": {
+      "H_below_gamma": "59/10000",
+      "crude_limit_below_gamma": "10953/312500000",
+      "refined_exceptional_bound": "599/5000000000",
+      "minimum_good_part": "9613/50000",
+      "easy_three_part_bound": "4871/25000",
+      "reserve_denominator": "12997/75000",
+      "easy_packing": "30813/5000000",
+      "reserve_zero": "53/51988",
+      "payment_zero": "14938308907/959860270603",
+      "reserve_H": "6477079/256465227",
+      "payment_H": "1648734466/959860270603"
+    }
+  },
+  {
+    "parameters": [
+      "0.001",
+      "0.000074",
+      "0.0167",
+      "0.0053"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "57/5000",
+      "crude_limit_below_gamma": "13089/100000000",
+      "refined_exceptional_bound": "93/200000000",
+      "minimum_good_part": "1937/10000",
+      "easy_three_part_bound": "979/5000",
+      "reserve_denominator": "19961/125000",
+      "easy_packing": "1434049/800000000",
+      "reserve_zero": "2181/1596880",
+      "payment_zero": "1072561728/38701560235",
+      "reserve_H": "25553017/541978411",
+      "payment_H": "71563183/38701560235"
+    }
+  },
+  {
+    "parameters": [
+      "0.002",
+      "0.000068",
+      "0.016",
+      "0.00505"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "219/20000",
+      "crude_limit_below_gamma": "3/25000",
+      "refined_exceptional_bound": "39/800000000",
+      "minimum_good_part": "3859/20000",
+      "easy_three_part_bound": "1953/10000",
+      "reserve_denominator": "1604067/10000000",
+      "easy_packing": "4599721/3200000000",
+      "reserve_zero": "7141/3208134",
+      "payment_zero": "8235190407/308336396105",
+      "reserve_H": "14790399/324568913",
+      "payment_H": "34567866/18137435065"
+    }
+  },
+  {
+    "parameters": [
+      "0.00317",
+      "0.000062",
+      "0.01529",
+      "0.00482"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "1047/100000",
+      "crude_limit_below_gamma": "1097841/10000000000",
+      "refined_exceptional_bound": "51/625000000",
+      "minimum_good_part": "19201/100000",
+      "easy_three_part_bound": "29201/150000",
+      "reserve_denominator": "8045997/50000000",
+      "easy_packing": "79327017/80000000000",
+      "reserve_zero": "4789/5363998",
+      "payment_zero": "108971554309/4260078923555",
+      "reserve_H": "13622418113/323290424366",
+      "payment_H": "7400400439/4260078923555"
+    }
+  },
+  {
+    "parameters": [
+      "0.004",
+      "0.000057",
+      "0.01472",
+      "0.00460"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "253/25000",
+      "crude_limit_below_gamma": "32087/312500000",
+      "refined_exceptional_bound": "33/250000000",
+      "minimum_good_part": "957/5000",
+      "easy_three_part_bound": "1457/7500",
+      "reserve_denominator": "2019141/12500000",
+      "easy_packing": "141009/200000000",
+      "reserve_zero": "7087/4038282",
+      "payment_zero": "593228291/23880762675",
+      "reserve_H": "41257537/1008695226",
+      "payment_H": "15626272/7960254225"
+    }
+  },
+  {
+    "parameters": [
+      "0.005",
+      "0.000052",
+      "0.01404",
+      "0.00440"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "241/25000",
+      "crude_limit_below_gamma": "58201/625000000",
+      "refined_exceptional_bound": "3/31250000",
+      "minimum_good_part": "953/5000",
+      "easy_three_part_bound": "1453/7500",
+      "reserve_denominator": "2026147/12500000",
+      "easy_packing": "65609/200000000",
+      "reserve_zero": "5639/4052294",
+      "payment_zero": "187747569/7924123525",
+      "reserve_H": "155582949/4023903362",
+      "payment_H": "13265019/7924123525"
+    }
+  },
+  {
+    "parameters": [
+      "0.0053",
+      "0.0000505",
+      "0.01386",
+      "0.00433"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "953/100000",
+      "crude_limit_below_gamma": "227749/2500000000",
+      "refined_exceptional_bound": "2787/20000000000",
+      "minimum_good_part": "19037/100000",
+      "easy_three_part_bound": "9679/50000",
+      "reserve_denominator": "8112413/50000000",
+      "easy_packing": "17606409/80000000000",
+      "reserve_zero": "20427/16224826",
+      "payment_zero": "890956198901/37985728381735",
+      "reserve_H": "6094613423/160807861514",
+      "payment_H": "66267271856/37985728381735"
+    }
+  },
+  {
+    "parameters": [
+      "0.0061",
+      "0.0000464",
+      "0.01378",
+      "0.00394"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "123/12500",
+      "crude_limit_below_gamma": "242721/2500000000",
+      "refined_exceptional_bound": "657/5000000000",
+      "minimum_good_part": "4749/25000",
+      "easy_three_part_bound": "7249/37500",
+      "reserve_denominator": "2032061/12500000",
+      "easy_packing": "157391/5000000000",
+      "reserve_zero": "5099/4064122",
+      "payment_zero": "3247079909/131584231390",
+      "reserve_H": "693673159/20023697847",
+      "payment_H": "5679705461/1184258082510"
+    }
+  },
+  {
+    "parameters": [
+      "0.007",
+      "0.000040",
+      "0.0145",
+      "0.00312"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "569/50000",
+      "crude_limit_below_gamma": "521/4000000",
+      "refined_exceptional_bound": "233/625000000",
+      "minimum_good_part": "4747/25000",
+      "easy_three_part_bound": "7247/37500",
+      "reserve_denominator": "4065987/25000000",
+      "easy_packing": "27409/5000000000",
+      "reserve_zero": "1806/1355329",
+      "payment_zero": "11733289441/394570497590",
+      "reserve_H": "107790/3840323",
+      "payment_H": "5462993461/394570497590"
+    }
+  },
+  {
+    "parameters": [
+      "0.008",
+      "0.0000305",
+      "0.0154",
+      "0.00213"
+    ],
+    "beta": "773/1000",
+    "cap": "11/4",
+    "positive_margins": {
+      "H_below_gamma": "1327/100000",
+      "crude_limit_below_gamma": "1101/6250000",
+      "refined_exceptional_bound": "671/20000000000",
+      "minimum_good_part": "18987/100000",
+      "easy_three_part_bound": "28987/150000",
+      "reserve_denominator": "8138431/50000000",
+      "easy_packing": "1232569/80000000000",
+      "reserve_zero": "33813/16276862",
+      "payment_zero": "1361552020819/37876580645985",
+      "reserve_H": "27014446/1313754833",
+      "payment_H": "946178278774/37876580645985"
+    }
+  }
+]

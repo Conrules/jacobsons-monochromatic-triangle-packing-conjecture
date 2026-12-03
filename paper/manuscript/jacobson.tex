@@ -1,0 +1,166 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm]{geometry}
+\usepackage{microtype}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Jacobson's monochromatic triangle-packing conjecture},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying},
+  pdfsubject={A computer-assisted extremal graph theory argument},
+  pdfkeywords={triangle packing, flag algebras, graph limits}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Ind}{Ind}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\RR}{\mathbb{R}}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+
+\title{Jacobson's monochromatic triangle-packing conjecture}
+\author{Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1}, Qirui Ying\textsuperscript{a,1}\\[0.3em]
+  {\small\textsuperscript{a}School of Mathematics and Statistics, Shandong University,}\\[-0.2em]
+  {\small Weihai, 264209, Shandong, China}}
+\date{30 November 2026\\\small Research manuscript}
+
+\begin{document}
+\maketitle
+\begingroup
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+\endgroup
+
+\begin{abstract}
+We give a computer-assisted proof that every red--blue coloring of the
+edges of \(K_n\) contains \((1/20-o(1))n^2\) edge-disjoint triangles in
+one color, with a uniform error term. The balanced blow-up of a
+complementary pair of five-cycles yields the matching upper bound.
+The proof minimizes the larger of the two fractional covering costs
+on a single decorated kernel. Independently sampled, disjoint flag
+tests retain the two cost equations on that kernel. Exact six-vertex
+certificates control the covering weights and provide a light
+five-cycle. Tight fractional packing measures and a local packing
+theorem near a five-part coloring exclude the remaining extremal
+possibilities. The computational steps have integer and rational
+verification routines.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+\label{sec:introduction}
+
+Write \(\nu_C(\chi)\) for the maximum number of edge-disjoint triangles
+of color \(C\) in a red--blue coloring \(\chi\) of \(K_n\), where
+\(C\in\{R,B\}\). Set
+\[
+J(n)=\min_{\chi}\max\{\nu_R(\chi),\nu_B(\chi)\}.
+\]
+Jacobson's conjecture, recorded by Keevash and Sudakov
+\cite{keevash-sudakov}, predicts a leading coefficient of \(1/20\).
+The mixed-color theorem of Gruslys and Letzter \cite{gruslys-letzter}
+provides \((1/12-o(1))n^2\) edge-disjoint monochromatic triangles
+when both colors may occur in the same collection. Here every
+triangle in the selected collection has the same color.
+
+\begin{theorem}[Jacobson's conjecture]\label{thm:main}
+As \(n\to\infty\),
+\[
+  J(n)=\left(\frac1{20}+o(1)\right)n^2.
+\]
+In particular, for every \(\varepsilon>0\) there is \(n_0\) such that every
+red--blue coloring of \(K_n\), for \(n\ge n_0\), contains at least
+\((1/20-\varepsilon)n^2\) pairwise edge-disjoint triangles of one color.
+\end{theorem}
+
+The upper bound follows from a nearly balanced five-part coloring.
+Partition the vertices into five parts of sizes differing by at most
+one, make the red cross pattern a five-cycle, and make the blue cross
+pattern its complement. Color the edges inside the parts so the two
+total numbers of internal edges differ by at most one. A triangle on
+three different parts cannot be monochromatic, since both template
+graphs are triangle-free. Each monochromatic triangle therefore uses
+an internal edge of its color. For either color the number of
+available internal edges is at most
+\[
+  \left\lceil \frac12\sum_{i=0}^4 \binom{n_i}{2}\right\rceil
+     = \frac{n^2}{20}+O(n).
+\]
+
+The lower bound is proved in the fractional setting. After the
+construction of an extremal kernel and its first-order constraints,
+Section~\ref{sec:certificates} gives the exact finite certificates.
+The subsequent arguments compare the covering weights with tight
+triple measures and with a local packing bound. The last section
+returns to ordinary graphs and integral packings.
+
+\input{extremal-model}
+\input{certificates}
+\input{structure}
+\input{exclusion}
+\input{conclusion}
+\input{reproducibility}
+
+\clearpage
+\section*{Acknowledgement}
+
+This research was supported in part by the Youth Student Fundamental Research
+Funds of Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+
+We used ChatGPT to assist with the exploration of some proof strategies and
+calculations and with auxiliary tasks, including improving the organization
+and clarity of the manuscript and addressing some possible inconsistencies or
+gaps.
+
+\begin{thebibliography}{9}
+
+\bibitem{balogh2016c5}
+J.~Balogh, P.~Hu, B.~Lidick\'y and F.~Pfender.
+\newblock Maximum density of an induced 5-cycle is achieved by an iterated blow-up of a 5-cycle.
+\newblock \emph{European Journal of Combinatorics} \textbf{52} (2016), 47--58.
+\newblock \href{https://arxiv.org/abs/1411.4645}{arXiv:1411.4645}.
+
+\bibitem{gruslys-letzter}
+V.~Gruslys and S.~Letzter.
+\newblock Monochromatic triangle packings in red-blue graphs.
+\newblock \href{https://arxiv.org/abs/2008.05311}{arXiv:2008.05311}, 2020.
+
+\bibitem{keevash-sudakov}
+P.~Keevash and B.~Sudakov.
+\newblock Packing triangles in a graph and its complement.
+\newblock \emph{Journal of Graph Theory} \textbf{47} (2004), 203--216.
+\newblock \href{https://people.maths.ox.ac.uk/keevash/papers/triangle-packing-journal.pdf}{Article text}.
+
+\bibitem{lovasz-szegedy}
+L.~Lov\'asz and B.~Szegedy.
+\newblock Limits of compact decorated graphs.
+\newblock \href{https://arxiv.org/abs/1010.5155}{arXiv:1010.5155}, 2010.
+
+\bibitem{razborov}
+A.~A.~Razborov.
+\newblock Flag algebras.
+\newblock \emph{Journal of Symbolic Logic} \textbf{72} (2007), 1239--1282.
+\newblock \href{https://doi.org/10.2178/jsl/1203350785}{doi:10.2178/jsl/1203350785}.
+
+\bibitem{yuster-rounding}
+R.~Yuster.
+\newblock Integer and fractional packing of families of graphs.
+\newblock \href{https://arxiv.org/abs/math/0305350}{arXiv:math/0305350}, 2003.
+\end{thebibliography}
+\end{document}

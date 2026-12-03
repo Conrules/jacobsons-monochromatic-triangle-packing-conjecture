@@ -1,0 +1,40 @@
+
+\section{Completion of the proof}
+\label{sec:conclusion}
+
+The universal lower certificate and joint padding give
+\(t\ge c_0=19999651/200000000\) by \eqref{cert:c0}.
+Padding the same coloring to fee \(1/10\) in both colors
+gives a positive probability of an original light pentagon
+by \eqref{cert:light-root}. The stationary variance estimate
+applies by the degree and geometric rows for the strict
+counterexample and its padded cover.
+
+Theorem~\ref{excl:effective-support} rules out
+\(h\le 2491/5000\). The thresholds overlap because
+\[
+ \frac{2491}{5000}-\frac{12500}{25091}
+     =\frac{1681}{125455000}>0.
+\]
+Theorem~\ref{struct:degree-corrected-anchor} rules out the
+remaining interval \(h\ge 12500/25091\). Its lower cost
+requirement follows from
+\[
+  t\ge c_0>\frac{49999120147}{500000000000},
+\]
+and its light-root hypothesis holds in the same minimizing kernel.
+Together the two exclusions contradict \eqref{eq:t-strict}.
+
+We conclude that \(t=1/10\) and therefore
+\(\alpha_n\to1/20\). Apply the fractional-to-integral packing
+theorem in \cite{yuster-rounding} to the graphs formed by the
+edges of each individual color. For the fixed packed graph \(K_3\),
+the difference between the fractional and integral packing optima is
+\(o(n^2)\) over all \(n\)-vertex graphs. Uniformity also follows by
+applying the theorem to any putative sequence violating a uniform
+error bound. The fractional lower bound thus implies
+\[
+  J(n)\ge\frac{n^2}{20}-o(n^2).
+\]
+The construction in Section~\ref{sec:introduction} proves the reverse
+asymptotic bound and completes Theorem~\ref{thm:main}.

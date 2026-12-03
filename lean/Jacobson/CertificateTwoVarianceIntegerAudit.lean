@@ -1,0 +1,3 @@
+import Jacobson.CertificateTwoVarianceIntegerAssembly
+
+#print axioms Jacobson.Manuscript.asymptotic_of_frozen_integer_certificates

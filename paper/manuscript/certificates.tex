@@ -1,0 +1,406 @@
+\section{Six-vertex certificates for one coloring}
+\label{cert:section}
+\label{sec:certificates}
+
+We use rooted multiplication in the sense of flag algebras \cite{razborov}.
+
+\subsection{Padding the two fees}
+\label{cert:padding}
+
+Let $\chi$ be the edge color and $w\in[0,1]$ the cover weight in a
+feasible decorated kernel. Write $p_C=\mathbb P(\chi=C)$ and
+$r_C=\mathbb E[\mathbf 1_{\{\chi=C\}}w]$ for the density and the fee
+of color $C$, in random-edge units. Here and below $\bar C$ denotes
+the opposite color. A sample of three vertices contains no edge of
+color $C$ with probability at least $1-3p_C$ by the union bound.
+On that event its three $\bar C$ weights sum to at least one. The sum
+of the three weights counted only on $\bar C$ edges has expectation
+$3r_{\bar C}$ and is nonnegative everywhere. Consequently
+\begin{equation}
+ p_C\geq \frac13-r_{\bar C}.
+ \label{cert:color-density}
+\end{equation}
+Suppose both $r_C$ are at most $c$, where $0\leq c\leq 1/10$. Then
+$p_C\geq 1/3-c>c$ for both colors. On every edge of color $C$, set
+\begin{equation}
+ z=w+\lambda_C(1-w),\qquad
+ \lambda_C=\frac{c-r_C}{p_C-r_C}.
+ \label{cert:padding-formula}
+\end{equation}
+Thus $0\leq \lambda_C<1$, $w\leq z\leq1$, and
+$\mathbb E[\mathbf 1_{\{\chi=C\}}z]=c$ for each $C$. The coloring
+is unchanged, and every monochromatic triangle is still covered.
+In the application to a balanced minimizer, $r_R=r_B=t$.
+
+\subsection{Matrices and linear constraints}
+\label{cert:moments}
+
+Take a sample of six independent vertices and their edge decorations.
+Let $G$ be the isomorphism class of the graph of red edges, so the
+blue graph is its complement. Choose one labeled representative per
+class and identify the sample uniformly with that representative
+among the available isomorphisms. The six-vertex catalogue has $156$
+classes. For a monomial $M$ in the fifteen coordinates of the weight
+vector $z$, write
+\begin{equation}
+ p_G=\mathbb P(G),\qquad
+ m_{G,M}=\mathbb E[\mathbf 1_G M(z)].
+ \label{cert:moment-definition}
+\end{equation}
+The constant monomial gives $m_{G,1}=p_G$. All monomials of total
+degree at most two are retained, for a total of $1+15+120=136$ per
+class, including the squares. In the eight classes containing an
+induced complementary pentagon, the cubic layer can retain all
+monomials through degree three, for a total of $816$ per class.
+Each low-degree monomial in this layer is identified with the same
+monomial in the ordinary layer. An induced complementary pentagon
+is a five-vertex set whose red graph and blue graph are both cycles.
+Since every $z_e$ belongs to $[0,1]$, all retained monomials satisfy
+\begin{equation}
+ 0\leq m_{G,M}\leq p_G.
+ \label{cert:box}
+\end{equation}
+
+On a given host the nonnegative basic factors are $z_e$, $1-z_e$,
+and $s_T=\sum_{e\in E(T)}z_e-1$ for each monochromatic triangle $T$.
+Their negatives and the negatives of their permitted products give
+nonpositive rows after multiplication by $\mathbf 1_G$ and taking
+expectations. The quadratic layer includes two-factor box products,
+$s_T z_e$, $s_T(1-z_e)$, and $s_Ts_{T'}$. On the cubic hosts the
+checker also allows products of three basic factors. If $\ell$ is
+an affine linear polynomial and $g$ is a basic factor or $1$, then
+$-\mathbf 1_Gg\ell^2$ supplies a local square row wherever its
+degree fits the retained layer. These arguments use the full
+interval $[0,1]$ for each weight.
+
+There are also square rows involving more than one host. Fix a
+labeled root with $r\in\{0,2,4\}$ vertices. Conditional on its
+latent vertices and its internal edge decorations, take two
+independent attachments of $(6-r)/2$ vertices. An attachment flag
+is the indicator of a specified color pattern on the root and
+the attachment, with an optional factor $z_e$ marking one edge
+of that flag, including edges of the root. Let $v$ be the vector
+of conditional means of the flags for one attachment. For an
+integer vector $u$ and a
+nonnegative function $g$ of the root alone, the checker uses
+\begin{equation}
+ -\mathbb E\bigl[\mathbf 1_{\mathcal R} g\,(u^{\mathsf T}v)^2\bigr]
+ \leq 0,
+ \label{cert:rooted-square}
+\end{equation}
+where $\mathcal R$ is the prescribed root color type. The product
+of the two flag values has conditional mean $v_i v_j$, so each
+entry of $\mathbb E[\mathbf 1_{\mathcal R}g\,vv^{\mathsf T}]$ is
+an average of six-vertex monomials. Allowed choices of $g$ include
+$1$ and root box or root triangle factors. Each recorded square
+consists of the integer vector and a positive integer multiplier.
+Equation~\eqref{cert:rooted-square} proves its sign without a
+numerical eigenvalue test. Root and attachment labels are summed
+over the embeddings into the host, with the sampling denominators
+cleared by positive factors.
+
+Two additional operations preserve validity when the corresponding
+rows are present in a certificate. If $P\leq0$ is a combination of
+negative cubic products on a host and $P=P_{\leq2}+\sum_M a_M M$
+with the sum over its cubic monomials, then
+$P_{\leq2}+\sum_M\min(0,a_M)\leq P\leq0$, since $0\leq M\leq1$.
+This permits a quadratic row on a host without a cubic layer.
+For a split at a rational $a\in(0,1)$, one may prove rows $L\leq0$
+when $z_e\leq a$ and $R\leq0$ when $z_e\geq a$, using the
+nonnegative slack in the corresponding closed half-interval.
+The polynomial obtained by taking the smaller coefficient of $L$
+and $R$ at every monomial is bounded above by both polynomials,
+because the monomials are nonnegative. It is therefore nonpositive
+on the entire feasible host.
+
+\subsection{Fee equalities and color symmetry}
+\label{cert:fee-moments}
+
+Let $\phi$ be a four-vertex color-type indicator, optionally
+multiplied by a weight on one of its six edges. Let $e$ be the
+edge on two further sample vertices. The four-vertex block and the
+two-vertex block are independent, because they use disjoint latent
+vertices and disjoint edge randomness. In the padded kernel,
+\begin{equation}
+ \mathbb E\bigl[\phi\,\mathbf 1_{\{\chi(e)=C\}}z_e\bigr]
+   = c\,\mathbb E\phi\qquad(C=R,B).
+ \label{cert:fee-product}
+\end{equation}
+The identity is exact in the kernel. For a finite coloring,
+sampling the two blocks independently and conditioning them to
+be disjoint changes the bounded expectations by $O(n^{-1})$.
+This follows from a union bound over the eight possible vertex
+collisions between the blocks. The certificate uses both colors'
+equalities, with multipliers of either sign. In particular, summing
+the appropriate marked rows gives the product moment $c^2$ of two
+disjoint $C$ fees. A formal mixture of unequal-fee colorings and
+their color reversals would retain the variance of the fees in
+that product moment.
+
+We average the moment table with its global color reversal after
+$\eqref{cert:padding-formula}$ and $\eqref{cert:fee-product}$ have
+been established on the original kernel. The exchanged kernel is
+also feasible with the same two fees, so the averaged table
+satisfies every unconditional row. For conditional rows, both
+orientations will satisfy the inequalities stated below. Within
+each host, automorphisms identify moments of permuted monomials.
+After the color exchange, complementary host classes form $78$
+pairs. A class cannot equal its complement, since the number of
+edges is $15$. For a pair $g$ let $p_g$ be the common probability
+of either member, and write $m_{g,j}$ for the corresponding moment
+variables after identifying them across the pair. Then
+\begin{equation}
+ 2\sum_g p_g=1,\qquad 0\leq m_{g,j}\leq p_g.
+ \label{cert:group-mass}
+\end{equation}
+
+\subsection{The integer residual test}
+\label{cert:residual}
+
+Let $L$ be the sum of the nonpositive rows with the indicated
+positive integer multipliers and of the zero fee rows with signed
+multipliers. For an objective $H$ and a positive integer scale $K$,
+the checker expands $L+K\mathbb EH$ by host and by weight monomial.
+When the objective is zero, only $L$ is expanded. Graph encodings,
+admissible rows, and the coefficients of the square vectors are
+read or reconstructed from the certificate data. The graph
+catalogue is checked against all $2^{15}$ labeled red graphs,
+with their vertex relabellings. The expansion is collected by
+host automorphism, color exchange, and the duplicated monomials
+in the quadratic and cubic layers.
+
+The grouped expression has the form
+$\sum_g(A_gp_g+\sum_j B_{g,j}m_{g,j})$ with integer coefficients.
+By~\eqref{cert:box} and~\eqref{cert:group-mass}, one has
+\begin{equation}
+ L+K\mathbb EH\geq\sum_g r_g p_g,\qquad
+ r_g=A_g+\sum_j\min(0,B_{g,j}).
+ \label{cert:residual-formula}
+\end{equation}
+If all $r_g$ are at least a positive integer $b$, the right-hand
+side is at least $b/2$. Since $L\leq0$, a zero objective gives
+a contradiction and a nonzero objective satisfies
+$\mathbb EH\geq b/(2K)$. The verification involves integer and
+rational arithmetic, including the checks of all signs and
+denominators. The data contain the exact multipliers used in the
+expansion.
+
+\subsection{The five certificate conclusions}
+\label{cert:numerical-conclusions}
+
+\paragraph{Infeasibility at $c_0$.}
+The certificate \path{certificate_blend_repaired.json} has
+zero objective and common fee
+\begin{equation}
+ c_0=\frac{19999651}{200000000}=0.099998255.
+ \label{cert:c0}
+\end{equation}
+Every one of its $78$ residuals is strictly positive. Its rows
+are unconditional, so a balanced minimizer with $t\leq c_0$
+could be padded to $c_0$ and would contradict
+\eqref{cert:residual-formula}. In particular, we may use $t\geq c_0$.
+
+\paragraph{Unconditional quadratic defect bound.}
+At common fee $c=1/10$, write $V_z=\mathbb E[z(1-z)]$ for the
+defect of the padded cover on a random edge. In
+\path{certificate_universal_variance_v2.json}, the objective
+on a six-vertex sample is
+\begin{equation}
+ H_U=15U-\sum_{e\in E(K_6)}(z_e-z_e^2),
+ \qquad \mathbb E H_U=15(U-V_z).
+ \label{cert:variance-objective}
+\end{equation}
+The residual test at $U=3297/10^6$ gives
+\begin{equation}
+ V_z\leq \frac{3297}{10^6}.
+ \label{cert:universal-variance}
+\end{equation}
+The checker excludes conditional rows for this file.
+
+\paragraph{Induced complementary pentagon density.}
+Let $d_5$ be the probability that five independent vertices
+induce a complementary pentagon. The file
+\path{c5_density_first.json} has common fee $1/10$. For each
+six-vertex pair $g$, let $k_g$ count its five-vertex subsets that
+are complementary pentagons. The verifier computes $r_g$ for a
+combination $L\leq0$ and then the exact parameters
+\begin{align*}
+ A&=\min_{k_g=0}r_g=646914106648023970,\\
+ B&=\max_{k_g>0}\frac{A-r_g}{k_g}=3333192155614187110.
+\end{align*}
+Since $6d_5=2\sum_g k_gp_g$, the inequalities
+$r_g\geq A-Bk_g$ imply $0\geq L\geq A/2-3B d_5$. Thus
+\begin{equation}
+ d_5\geq\frac{64691410664802397}{1999915293368512266}
+       >\frac{32347}{10^6}.
+ \label{cert:pentagon-density}
+\end{equation}
+
+\paragraph{The light-pentagon objective.}
+On a five-vertex sample let $W_z$ be the total weight of the
+ten edges, and put
+\begin{equation}
+ g=\mathbf 1_{C_5}(1-W_z/10),\qquad
+ F_\xi=g(1-W_z/\xi)\quad(\xi>0).
+ \label{cert:light-polynomial}
+\end{equation}
+Here $C_5$ denotes the complementary pentagon event and
+$0\leq g\leq1$. Pointwise $F_\xi\leq\mathbf 1_{\{C_5,\,W_z<\xi\}}$.
+For $\xi=1/10$, the file \path{c5_light_01_retry.json}
+implements $H$ by averaging $F_\xi$ over the six five-vertex
+subsets of a six-vertex sample. This has expectation exactly
+$\mathbb EF_\xi$. Its scale is $K=60\cdot10^{18}$ and the
+smallest residual is $2184949338239110349$. Hence
+\begin{equation}
+ \mathbb E F_{1/10}\geq
+ s=\frac{2184949338239110349}{120000000000000000000}.
+ \label{cert:light-moment}
+\end{equation}
+This file uses only the unconditional quadratic rows at common
+fee $1/10$.
+
+The inducibility bound for the five-cycle gives $d_5\leq1/26$
+\cite{balogh2016c5}. It applies to the red graph of each finite
+sample and hence to the kernel, by averaging over the samples
+and taking their size to infinity. For $0<\xi\leq 1/10$,
+\[
+ F_\xi=\frac{F_{1/10}}{10\xi}
+       +\left(1-\frac{1}{10\xi}\right)g.
+\]
+The second coefficient is nonpositive and $\mathbb Eg\leq d_5$.
+With $\xi=53/1000$, it follows that
+\begin{equation}
+ \begin{aligned}
+ \mathbb EF_{53/1000}
+ &\geq \frac{s}{10(53/1000)}
+     +\left(1-\frac{1}{10(53/1000)}\right)\frac1{26}\\
+ &=\frac{204341397108434537}{826800000000000000000}>0.
+ \end{aligned}
+ \label{cert:light-root}
+\end{equation}
+Thus the same padded kernel has a positive probability of
+complementary pentagons with $W_z<53/1000$. On these roots the
+original weight sum satisfies $W_w\leq W_z<53/1000$.
+
+\paragraph{Conditional defect bound.}
+The file \path{certificate_variance_station_001752.json}
+has the objective~\eqref{cert:variance-objective} and common fee
+$1/10$. Its hypotheses include the following inequalities, whose
+applicability to a hypothetical minimizer is established by the
+structural argument.
+\begin{enumerate}
+\item On almost every complementary pentagon root, let $b$ be
+the conditional mass of attachments that match none of its five
+clone types. An attachment matches root vertex $i$ if it has the
+same colors as $i$ towards each of the other four root vertices.
+For the matching attachments let $R_*$ be the integral, over
+attachment mass, of the sum of the four weights to those other
+root vertices. The version-three geometry row is
+\begin{equation}
+ 1200000b+634200R_*\geq101.
+ \label{cert:geometry-input}
+\end{equation}
+The normalized and conflict-corrected consequences used with
+this row are, with $\tau=101/1268400$, $\bar S$ the conditional
+mean of the sum of all five attachment weights, and $F$ the sum
+of $z_ez_f$ over unordered pairs of differently colored root
+edges sharing an endpoint,
+\[
+ \bar S+(1+\tau)W_z/2\geq1+\tau,\qquad
+ \bar S+\frac{1+\tau}{2}(W_z-2F/5)\geq1+\tau.
+\]
+The specified root factors in the certificate are nonnegative.
+They can multiply the conditional inequalities before averaging
+over root samples, including the indicated products of two box
+factors in the cubic rows.
+\item The defect satisfies $V_z\geq 1/75200$. It is localized
+by an independent four-vertex color flag on the complement
+of the measured edge. The density row uses the weaker threshold
+$d_5\geq32347/10^6$ from~\eqref{cert:pentagon-density}.
+\item Let $D_C^z(x)$ be the conditional expected $C$ weight on
+the edge from the root vertex $x$ to an independent vertex, and
+$D^z=D_R^z+D_B^z$. Set
+\begin{gather*}
+ a=\frac{6197}{12500},\quad k=1-2a,\quad \Delta_0=\frac15-2c_0,\\
+ \Lambda=\frac{15}{4}\Delta_0,\quad
+ \epsilon=\max\{\Delta_0,(1+k)\Lambda\}.
+\end{gather*}
+The checker uses the interval and signed quadratic bounds
+\begin{gather*}
+ L_D=\frac{c_0}{1-a}\leq D^z\leq
+ U_D=\Lambda+(1-\Lambda)\frac{1}{10a},\\
+ (D^z-L_D)(D^z-U_D)\leq0,\\
+ (D^z-1/5)^2-k^2(D_R^z-D_B^z)^2\leq\eta,
+ \qquad \eta=\epsilon(2kU_D+\epsilon).
+\end{gather*}
+It rounds $L_D$ down and $U_D$ up to the $10^{-7}$ grid and
+$\eta$ up to the $10^{-12}$ grid. The respective values are
+$1983148/10^7$, $2017210/10^7$, and $45329/10^{12}$.
+These roundings weaken the rows on the whole permitted interval.
+Conditional on $x$,
+one attachment realizes a linear degree and two independent
+attachments realize a product of degrees. Root color flags
+and the allowed marks localize the resulting rows without using
+more than six vertices. The degree constraints are invariant
+under exchanging the two colors.
+\end{enumerate}
+Color reversal preserves the geometry, density, and defect conditions.
+The root factors in the reversed kernel still have the required signs.
+With these rows the integer test yields
+\begin{equation}
+ V_z\leq\frac{219}{125000}=0.001752.
+ \label{cert:stationary-variance}
+\end{equation}
+The minimum residual is the integer obtained by concatenating
+the following lines.
+\begin{verbatim}
+8697955950322317463953012630271287225770745911
+0493286228489928535079031133042875365678598161
+155948540770610221579179531283914166368435
+\end{verbatim}
+The precursor \path{certificate_variance_theta4957.json} gives
+the upper bound $3297/10^6$ with the geometry and lower defect
+rows. The verifier checks it and the universal certificate at $c_0$
+recursively. It recomputes
+the strict rational comparison needed for $a=6197/12500$ and
+checks the independent pentagon density result before inserting
+its row. The unconditional bound~\eqref{cert:universal-variance}
+is available before these structural hypotheses are used.
+
+\subsection{Verification files}
+\label{cert:files}
+
+The exact data accompany the source. Paths below are relative to
+the directory containing \texttt{source.md} and
+\texttt{verify\_source.py}. To specify the native directory names
+unambiguously in an ASCII listing, the following Python strings
+use their Unicode escapes.
+\begin{verbatim}
+round4 = "\u7b2c\u56db\u8f6e"
+compute_dir = round4 + "/\u8ba1\u7b97"
+structure_dir = round4 + "/\u7ed3\u6784"
+\end{verbatim}
+In \texttt{compute\_dir}, run the three principal checks.
+\begingroup\footnotesize
+\begin{verbatim}
+python verify_projected.py certificate_blend_repaired.json
+python verify_conditional.py certificate_universal_variance_v2.json
+python verify_conditional.py certificate_variance_station_001752.json
+\end{verbatim}
+\endgroup
+The declared precursor is in the same directory. In
+\texttt{structure\_dir}, run the density and light-pentagon checks.
+\begingroup\footnotesize
+\begin{verbatim}
+python verify_c5_density.py c5_density_first.json --require 32347/1000000
+python verify_c5_polynomial.py c5_light_01_retry.json
+\end{verbatim}
+\endgroup
+The verifiers use the Python standard library and require enabled
+assertions. The SHA-256 digest of the final conditional certificate
+is recorded here as the hexadecimal string obtained by concatenating
+the two lines.
+\begin{verbatim}
+2b22c96782a9f0e643e053ad81f08e020
+fc12f880e2f618f2191241e01ece926
+\end{verbatim}

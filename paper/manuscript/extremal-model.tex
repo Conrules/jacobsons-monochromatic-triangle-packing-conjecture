@@ -1,0 +1,248 @@
+
+\section{Fractional covers and an extremal decorated kernel}
+\label{sec:extremal-model}
+
+\subsection{The finite linear programs}
+
+For \(C\in\{R,B\}\), let \(\mathcal T_C\) and \(E_C\) denote the
+triangles and the edges of color \(C\) in a fixed coloring. A fractional
+triangle packing consists of \(x_T\ge 0\) for \(T\in\mathcal T_C\)
+with \(\sum_{T\ni e}x_T\le 1\) for each \(e\in E_C\). Its optimum is
+denoted by \(\nu_C^*(\chi)\). Finite linear programming duality gives
+\begin{equation}\label{eq:lp-duality}
+  \nu_C^*(\chi)
+  =\min\left\{\sum_{e\in E_C}w_e:
+      w_e\ge 0,\quad
+      \sum_{e\in E(T)}w_e\ge 1\quad(T\in\mathcal T_C)\right\}.
+\end{equation}
+Both optima are attained. Truncating the covering weights at \(1\)
+preserves feasibility. We combine the two optimal covers into one
+weight function on the edges of the same coloring. Put
+\[
+  \alpha_n=\frac1{n^2}\min_\chi
+          \max\{\nu_R^*(\chi),\nu_B^*(\chi)\}.
+\]
+
+\subsection{Extremal kernels and the two fees}
+
+Let \((\Omega,\mu)\) be a probability space. A decorated kernel assigns
+a symmetric measurable probability distribution on
+\(\{R,B\}\times[0,1]\) to each pair of vertex variables \(x,y\in\Omega\).
+Sample vertex variables independently with law \(\mu\). Conditional on
+the vertex variables, sample the color and weight of each edge
+independently from its assigned distribution. We call the kernel
+\emph{feasible} if for a sample of three vertices, almost surely,
+\begin{equation}\label{eq:kernel-cover}
+  \chi_{12}=\chi_{13}=\chi_{23}
+  \quad\Longrightarrow\quad
+  w_{12}+w_{13}+w_{23}\ge 1.
+\end{equation}
+We define the ordered-pair fees by
+\[
+  F_C=\E[\one_{\{\chi_{12}=C\}}w_{12}].
+\]
+The normalized sum \(2n^{-2}\sum_{e\in E_C}w_e\) is its finite
+counterpart. Denote by \(t\) the infimum of
+\(\max(F_R,F_B)\) over feasible kernels.
+
+\begin{lemma}\label{lem:kernel-minimum}
+There is a feasible kernel with \(\max(F_R,F_B)=t\), and
+\(\lim_{n\to\infty}\alpha_n=t/2\).
+\end{lemma}
+\begin{proof}
+A finite coloring and its optimal covers give a kernel on the
+uniform distribution on its vertex set. For equal vertex variables
+use color \(R\) and weight \(1\). Whenever a vertex is repeated, a
+monochromatic triangle includes a pair of equal vertex variables and
+is covered. In this kernel the two fees are
+\[
+  \frac{2\nu_R^*(\chi)+n}{n^2},
+  \qquad
+  \frac{2\nu_B^*(\chi)}{n^2}.
+\]
+In particular \(t\le 2\alpha_n+1/n\).
+
+Conversely, sample \(n\) vertices and edges from a fixed feasible
+kernel. For either color, the normalized sample fee converges in
+probability to \(F_C\). Indeed, the edge summands are bounded by
+\(1\). Two summands on disjoint pairs of sample positions are
+independent, and there are \(O(n^3)\) ordered pairs of edge summands
+whose positions intersect. The variance after normalization is
+\(O(1/n)\), and the expectation tends to \(F_C\). Both fees converge
+on the same sample. The sampled covers are feasible almost surely by
+\eqref{eq:kernel-cover}. Applying \eqref{eq:lp-duality} on these
+samples gives \(\limsup_n 2\alpha_n\le\max(F_R,F_B)\). Taking the
+infimum over kernels and using the finite embedding proves the limit.
+
+To obtain the minimum, use \cite{lovasz-szegedy} on an extremizing
+sequence of finite colorings with their optimal covers. The
+decoration space \(\{R,B\}\times[0,1]\) is compact. There is a
+subsequence whose finite sampled decoration laws converge weakly
+to those of a decorated kernel. Sampling vertices with replacement
+changes each fixed-size sample law by at most \(O(1/n)\), so the
+diagonal weights used in the embedding are immaterial. The set of
+decoration triples obeying \eqref{eq:kernel-cover} is closed. The
+one-edge test \((c,w)\mapsto\one_{\{c=C\}}w\) is continuous.
+The limit kernel is therefore feasible and has the required fees.
+\end{proof}
+
+Assigning weight \(1\) to internal edges and \(0\) to cross edges in
+the upper-bound construction gives \(t\le 1/10\). Also \(t>0\).
+Every six-vertex red--blue coloring contains a monochromatic
+triangle. Consequently the sum of the fifteen weights in an almost
+surely feasible six-vertex sample is at least \(1\). At a minimizing
+kernel, its expectation is \(15(F_R+F_B)\le 30t\).
+
+The fees on a minimizing kernel are equal. For example, suppose
+\(F_R>F_B\). Add a new vertex type of probability \(s\), rescale the
+original probability space by \(1-s\), and use blue on new--old
+pairs with weight \(1/2\) and on new--new pairs with weight \(1/3\).
+This is feasible. A monochromatic triangle containing exactly one
+new vertex uses two new--old edges, a triangle containing two new
+vertices uses two new--old edges and one new--new edge, and a
+triangle of three new vertices uses three new--new edges. The new
+fees are
+\begin{equation}\label{eq:add-blue}
+  F_R'=(1-s)^2F_R,\qquad
+  F_B'=(1-s)^2F_B+s(1-s)+s^2/3 .
+\end{equation}
+For all sufficiently small \(s>0\), both fees are below \(F_R\).
+The opposite inequality is excluded by exchanging colors.
+
+Fix an extremal feasible kernel with \(F_R=F_B=t\). The proof
+continues by contradiction with
+\begin{equation}\label{eq:t-strict}
+  0<t<\frac1{10}.
+\end{equation}
+In a sample, \(w\) denotes the original covering weight.
+
+\subsection{A common multiplier and the edge-weight cap}
+\label{sec:stationarity}
+
+Write \(D_C(x)=\E[\one_{\{\chi_{12}=C\}}w_{12}\mid X_1=x]\)
+and \(D=D_R+D_B\). A bounded, mean-zero function \(f\) changes
+the vertex measure to \((1+sf)d\mu\), which is a probability
+measure for sufficiently small \(|s|\). The derivatives of the
+fees in that direction are
+\[
+  2\left(\int fD_R\,d\mu,\int fD_B\,d\mu\right).
+\]
+The new kernel is feasible since the new measure is absolutely
+continuous with respect to \(\mu\). Both signs of the derivative
+can be realized. Adding a new vertex type as in
+\eqref{eq:add-blue} gives the blue direction
+\((-2t,1-2t)\). Adding a red type gives \((1-2t,-2t)\).
+
+Another set of one-sided directions comes from modifying edges. For
+any symmetric measurable set of edge states, change an edge sampled
+in that set, independently with probability \(s\), to a specified
+color and weight \(1\). The modified kernel is feasible because a
+triangle whose edge states changed and whose colors are now equal
+contains a changed edge of weight \(1\). The derivative of the fee
+vector is the expected difference between the new and the old fee
+vectors of an edge, restricted to the selected states.
+
+Each finite nonnegative linear combination of these directions is
+realizable to first order. To see this, perform the reweightings
+and the finitely many edge-state changes with parameters proportional
+to \(s\), and insert the new vertex types with their prescribed
+first-order masses. Use weight \(1\) on the edge between a newly
+inserted red type and a newly inserted blue type. Such edges occur
+with probability \(O(s^2)\) and ensure feasibility for triangles
+meeting both types. The fee changes from applying two independent
+edge switches to an old edge and the cross terms between measure
+changes and switches are \(O(s^2)\). This gives the sum of the
+prescribed derivatives with an \(O(s^2)\) remainder.
+
+The closed convex cone generated by these directions is disjoint
+from the open negative quadrant. Otherwise the openness of the
+quadrant would give a finite combination decreasing both fees to
+first order. Separation gives a nonzero supporting normal with
+nonnegative coordinates. Normalize it to \((\theta,1-\theta)\).
+The two new-vertex directions imply \(2t\le\theta\le1-2t\).
+The normal annihilates every signed vertex-reweighting direction.
+Applying this to \(f=\theta D_R+(1-\theta)D_B-t\) gives the row
+identity. Exchange the colors if necessary and put
+\(h=\min(\theta,1-\theta)\), with price \(h\) on red. Thus
+\begin{equation}\label{eq:row-stationarity}
+  0<h\le\frac12,\qquad
+  hD_R(x)+(1-h)D_B(x)=t
+  \quad\text{for \(\mu\)-almost every \(x\)}.
+\end{equation}
+
+For the edge-state direction that changes blue edges into red edges
+of weight \(1\), the scalar derivative against the normal is the
+integral of \(h-(1-h)w\) on the selected blue states. If the blue
+states with \((1-h)w>h\) had positive measure, choosing this set
+would make that derivative strictly negative. It follows that
+\begin{equation}\label{eq:blue-cap}
+  w\le \frac h{1-h}
+  \qquad\text{almost surely on blue edges}.
+\end{equation}
+
+\subsection{Tight triple measures from finite optimum packings}
+\label{sec:tight-measures}
+
+Use a deterministic sequence of finite samples from the extremal
+kernel along which the two sample edge-weight laws converge weakly
+to their kernel laws, separately in each color. Such a sequence can
+be obtained from one infinite random sample along \(n=2^k\). For
+each member of a countable dense family of continuous tests on
+\([0,1]\), use the \(O(1/n)\) variance bound above and the
+Borel--Cantelli lemma. Uniform approximation gives weak convergence
+for every continuous test. Along this sequence both normalized
+fees tend to \(t\), and all samples obey the covering constraints
+and the blue cap.
+
+For each color the difference between the sample's original
+covering cost and its fractional packing optimum is \(o(n^2)\).
+Indeed, if the normalized difference were bounded below by
+\(\eta>0\) in one color on a subsequence, replace both covers by
+optimal covers. The ordered fees in the embedded finite model
+would be at most \(t-\eta+o(1)\) and \(t+o(1)\), including a
+diagonal correction of at most \(1/n\). Add a fixed small positive
+mass of the cheaper color as in \eqref{eq:add-blue}. The higher
+fee then falls below \(t\) by a fixed amount, and the lower fee
+still lies below \(t\). This contradicts the minimality of \(t\).
+
+Let \(x_T\) be a finite optimum packing in color \(C\), and
+write \(\ell_e=\sum_{T\ni e}x_T\). The duality gap to the original
+cover decomposes into two nonnegative quantities as follows.
+\begin{equation}\label{eq:gap-decomposition}
+ \sum_{e\in E_C}w_e-\sum_{T\in\mathcal T_C}x_T
+ =\sum_{e\in E_C}w_e(1-\ell_e)
+   +\sum_{T\in\mathcal T_C}x_T\left(\sum_{e\in E(T)}w_e-1\right).
+\end{equation}
+Define three finite measures, using the order of the three weights
+of a triangle arbitrarily.
+\[
+ \mu_{C,n}=\frac{2}{n^2}\sum_{e\in E_C}\delta_{w_e},\qquad
+ \lambda_{C,n}=\frac{2}{n^2}\sum_{e\in E_C}\ell_e\delta_{w_e},\qquad
+ \tau_{C,n}=\frac{2}{n^2}\sum_{T\in\mathcal T_C}x_T
+        \delta_{(w_{e_1},w_{e_2},w_{e_3})}.
+\]
+These positive measures have uniformly bounded mass. Pass to a
+common weakly convergent subsequence for both colors and all three
+measures. Write \(\mu_C,\lambda_C,\tau_C\) for the limits. The
+first is the one-edge kernel law restricted to that color. The
+second is dominated by \(\mu_C\), as seen by integrating every
+nonnegative continuous test. The sum of the marginals of
+\(\tau_C\) equals \(\lambda_C\), by the finite identity and
+continuity of the coordinate projections. The mass of \(\tau_C\)
+is \(t\).
+
+The first term of \eqref{eq:gap-decomposition}, normalized by
+\(2/n^2\), tends to zero and shows
+\(\int w\,d(\mu_C-\lambda_C)=0\). The nonnegative measure
+\(\mu_C-\lambda_C\) is therefore supported at \(0\). The second
+term shows that \(\tau_C\) is supported on \(a+b+c=1\),
+since every finite triangle measure already satisfies the support
+condition \(a+b+c\ge1\). In blue the cap in
+\eqref{eq:blue-cap} also holds for each coordinate on the support.
+It follows that for every bounded Borel \(f\) with \(f(0)=0\),
+\begin{equation}\label{eq:tight-marginals}
+ \E[\one_{\{\chi_{12}=C\}} f(w_{12})]
+    =\int \bigl(f(a)+f(b)+f(c)\bigr)\,d\tau_C(a,b,c).
+\end{equation}
+No comparison of the tight triangle measure with the uniform
+three-vertex law is needed.

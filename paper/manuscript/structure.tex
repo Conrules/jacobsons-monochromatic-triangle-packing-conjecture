@@ -1,0 +1,666 @@
+% This file is included by the main paper.  It uses only standard
+% amsmath/amssymb notation and the environments lemma, theorem, corollary, proof.
+\section{Local packings and degree-corrected root replacement}
+\label{struct:section}
+
+Throughout this section the red template on $\mathbb Z/5\mathbb Z$ joins
+$i$ to $i\pm1$. Its blue complement is also a five-cycle. An edge between
+distinct parts is \emph{wrong} if its color differs from the template.
+All quantities in a finite graph count unordered edges unless explicitly
+stated otherwise.  Measures in the limiting model use ordered-pair
+normalization.
+
+\subsection{Two finite auxiliary lemmas}
+\label{struct:auxiliary}
+
+A word $\omega\in\{0,1\}^5$ is a clone of type $i$ if
+$\omega_j=1_{\{ij\text{ is red}\}}$ for every $j\ne i$, with no restriction on $\omega_i$.  The five clone classes are disjoint.
+For an attachment word, call $ij$ a partner edge if the two attachments
+and the template edge $ij$ have the same color.  Every word has a
+partner edge, and every nonclone word has two vertex-disjoint partner
+edges.  These assertions involve only $32$ words.  For completeness,
+the clone pairs, with coordinate $j$ represented by binary digit $j$,
+are
+\[
+ (18,19),\quad(5,7),\quad(10,14),\quad(20,28),\quad(9,25).
+\]
+They are pairwise disjoint, and checking the partner edges of each of
+the remaining $22$ words gives a matching of size two.  Thus one may fix,
+once and for all, a partner matching of size one on clone words and size
+two on nonclone words.
+
+\begin{lemma}[Independent attachment bits]\label{struct:five-bit}
+Let $X_0,\ldots,X_4$ be independent Bernoulli variables.  Write $q$ for
+the probability that $X$ is a nonclone, and
+\[
+ d_i=\sum_{j\ne i}\Pr(X_j\ne1_{\{ij\text{ is red}\}}).
+\]
+Then $q\ge(3/10)\min_i d_i$.
+\end{lemma}
+\begin{proof}
+Here is the precise finite certificate used for this assertion.  Partition
+$[0,1]^5$, the parameter space $p_j=\Pr(X_j=1)$, into its $8^5$ closed
+boxes of side $1/8$.  The file
+\texttt{product\_certificate\_8\_3\_10.json} assigns one type $i$ to each
+box.  For this fixed type, $q-(3/10)d_i$ is affine in each coordinate
+separately.  Its values throughout the box are convex combinations of
+its $32$ corner values.
+
+The following integer calculation specifies every corner comparison.
+At $p_j=k_j/8$, put
+\[
+ Q(k)=8^5-\sum_{\omega\text{ clone}}\prod_{j=0}^4
+       \begin{cases}k_j,&\omega_j=1,\\8-k_j,&\omega_j=0,\end{cases}
+ \qquad
+ D_i(k)=\sum_{j\ne i}
+       \begin{cases}8-k_j,&ij\text{ red},\\k_j,&ij\text{ blue}.\end{cases}
+\]
+For every box and each of its corners, the supplied type satisfies
+$10Q(k)-3\cdot8^4D_i(k)\ge0$.  The independent verifier
+\texttt{verify\_product\_constant.py} reconstructs these expressions
+from the displayed ten clone words, checks that there are exactly
+$32768$ box labels in $\{0,\ldots,4\}$, and checks all $1048576$ corner
+inequalities using integers.  Their minimum is zero.  This proves the
+box inequality and hence the stated inequality on the whole cube.
+\end{proof}
+
+\begin{lemma}[Cyclic auxiliary allocation]\label{struct:allocation}
+Put $\lambda=109/200$ and $\beta=773/1000$.  If
+$0\le p_i\le1$ and $\sum_i p_i\le11/4$, there are numbers $0<t_i<1$
+such that, with $A_i=1-\lambda+\lambda p_i$ and $B_i=1+\lambda p_i$,
+\begin{equation}\label{struct:allocation-corners}
+ t_iB_{i+1}\le\beta,\qquad
+ (1-t_{i+1})B_i\le\beta,\qquad
+ t_iA_{i+1}+(1-t_{i+1})A_i\le\beta
+ \quad(i\in\mathbb Z/5\mathbb Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We describe both the exact feasibility criterion and its finite check.
+Set $v_i=t_i/A_i$ and
+\[
+ L_i=\frac{1}{A_i}-\frac{\beta}{A_iB_{i-1}},\qquad
+ U_i=\frac{\beta}{A_iB_{i+1}},\qquad
+ C_i=\frac{\beta}{A_iA_{i+1}}-\frac{1}{A_{i+1}}.
+\]
+The desired inequalities become $L_i\le v_i\le U_i$ and
+$v_{i+1}\ge v_i-C_i$.  These are feasible if and only if
+\begin{equation}\label{struct:allocation-paths}
+ \sum_i C_i\ge0,\qquad
+ L_i-\sum_{k\in P}C_k\le U_j
+\end{equation}
+for every directed cyclic path $P:i\longrightarrow j$ of length at most
+four, including length zero.  Necessity follows by summing the
+difference inequalities.  For sufficiency, take $v_j$ to be the maximum
+of $L_i-\sum_{k\in P}C_k$ over paths ending at $j$.  A repeated full
+cycle has nonpositive contribution to this maximum, so paths of length
+at most four suffice.  Appending an edge proves the difference
+inequalities, while the zero-length paths and the assumed path bounds
+give $L_j\le v_j\le U_j$.  Since $\beta<1\le B_i$, these bounds also
+give $0<A_jv_j<1$.
+
+For clarity, the finite arithmetic in this lemma is specified explicitly.
+For $p\in[0,1]^5$, set $r_i=1/A_i$, $s_i=1/B_i$.  The smallest required
+$\beta$ in \eqref{struct:allocation-paths} is the maximum of
+\[
+ \frac{\sum_i r_i}{\sum_i r_ir_{i+1}}
+ \quad\hbox{and}\quad
+ \frac{\sum_{k=0}^{\ell}r_{i+k}}{r_i s_{i-1}+\sum_{k=0}^{\ell-1}r_{i+k}r_{i+k+1}
+                    +r_{i+\ell}s_{i+\ell+1}}
+ \quad(0\le\ell\le4).
+\]
+Take $p_i=q_i/32$, where $0\le q_i\le32$ are integers of total $93$.
+Enumeration of these tuples, modulo rotation and reflection, gives
+$60472$ representatives. The exact maximum of the displayed ratios is
+$309/400<773/1000$.  The maximum is attained at $(0,0,32,29,32)$.
+This computation is reproduced by \texttt{cyclic\_allocation.py}, using
+only integer fractions and the displayed formula.
+
+To pass from the grid to an arbitrary admissible $p$, round each
+$32p_i$ upward and, if necessary, increase coordinates until their sum
+is $93$.  Their initial sum is at most $88+5=93$, and their total
+available capacity is $160$, so this is possible.  The resulting grid
+point dominates $p$ coordinatewise.  All three expressions on the
+left of \eqref{struct:allocation-corners} are nondecreasing in each
+density when the chosen $t_i$ are held fixed.  The same allocation
+therefore works at $p$.
+\end{proof}
+
+Here is how this algebra is used in an actual finite graph.  Fix one
+color and put its template five-cycle in cyclic order.  Let $n_i$ be
+the part sizes, $m_i$ the number of internal edges of that color,
+$p_i=2m_i/n_i^2$, and $d_i(x)=\deg_i(x)/n_i$.  Thus
+$0\le d_i(x)\le1$ and the average of $d_i$ is $p_i$.  For an internal
+edge in part $i$, assign an auxiliary vertex $y$ in part $i+1$ weight
+\begin{equation}\label{struct:biased-weight}
+ \frac{t_i}{n_{i+1}}\bigl(1+\lambda(p_{i+1}-d_{i+1}(y))\bigr),
+\end{equation}
+and use $1-t_i$ for the analogous choice in part $i-1$.
+The weights are nonnegative and their total is one for each internal
+edge.  For equally sized parts, the load on a cross edge with endpoint
+degrees $x,y\in[0,1]$ is
+\[
+ t_i x(B_{i+1}-\lambda y)+(1-t_{i+1})y(B_i-\lambda x).
+\]
+This is affine in each of $x,y$ separately.  Its three nonzero corner
+values are exactly \eqref{struct:allocation-corners}.  If all ratios of
+part sizes are at most $R$, the load is at most $R\beta$.
+In addition, every individual auxiliary-vertex weight in part $j$ is
+at most $\beta/n_j$, by the first two corner inequalities.  These are
+statements about actual edge incidences: an internal edge contributes
+to a cross edge precisely when it contains that cross edge's internal
+endpoint and chooses its other endpoint as the auxiliary vertex.
+
+\subsection{A local packing theorem with arbitrary internal coloring}
+\label{struct:local}
+
+\begin{theorem}\label{struct:local-packing}
+Suppose a red--blue coloring of $K_n$ has a five-part partition, each
+part of size in $[(1/5-u)n,(1/5+u)n]$, and at most $\delta n^2$ wrong
+cross edges.  The two permitted parameter pairs are
+\[
+ (u,\delta)=(0.004,0.000057),\qquad
+ (u,\delta)=(0.0053,0.0000505).
+\]
+There is a monochromatic fractional triangle packing of mass at least
+$n^2/20-n/4$.  The coloring inside each part is arbitrary.
+\end{theorem}
+\begin{proof}
+The case $n=0$ is immediate, so assume $n>0$.
+We give the construction and all the numerical conditions it uses.
+The table gives the accompanying constants.
+\[
+\begin{array}{c|c|c|c}
+u&\delta&\gamma&H\\\hline
+0.004&0.000057&0.01472&0.00460\\
+0.0053&0.0000505&0.01386&0.00433
+\end{array}
+\]
+For a vertex $x$, let $D_i(x)$ count the wrong edges to the other four
+original parts if $x$ alone is assigned type $i$.  A vertex is
+exceptional if its original type has $D_i(x)>\gamma n$.  Write $hn$
+for the number of exceptional vertices.  Their wrong-degree sum gives
+\[
+ \gamma h\le2\delta,\qquad \gamma h\le\delta+h^2/2.
+\]
+For the second inequality, a wrong edge with only one exceptional
+endpoint is counted once, and an edge with two such endpoints requires
+only one additional count.  The constants satisfy
+\[
+ 0<H<\gamma,\quad2\delta<\gamma^2,\quad
+ \delta<\gamma H-H^2/2.
+\]
+The first degree bound implies $h<\gamma$. The function
+$x\mapsto\gamma x-x^2/2$ is increasing on $[0,\gamma]$, and hence
+$h\le H$.
+
+Reassign an exceptional vertex to any type with $D_i(x)\le\gamma n$,
+if one exists.  Remove the other exceptional vertices and call them
+bad. Write $bn$ for their number. The number of reassigned vertices
+is $(h-b)n$.  Put
+\[
+ s=\frac{1}{5}-u-H,\quad a_0=\frac{1}{5}+u+H,\quad
+ a_b=a_0-b,\quad g_b=\gamma+H-b.
+\]
+The resulting good parts have sizes $sn\le n_i\le a_b n$.
+A good vertex has wrong degree to the other good parts at most
+$g_b n$: relative to its chosen type its old wrong degree is at most
+$\gamma n$, and only the reassigned vertices can increase it.
+A bad vertex has wrong degree to the other four good parts at least
+$(\gamma-H)n$ for every proposed type.
+
+The number of wrong edges between good parts is at most
+\begin{equation}\label{struct:cleanup-wrong}
+ [\delta+(H-b)^2]n^2.
+\end{equation}
+Here is an edgewise justification, including the interaction with
+deletion.  Sum the changes obtained by reassigning each reassigned
+vertex alone in the original graph.  Each change is nonpositive because
+its old wrong degree exceeds $\gamma n$ and its new one does not.
+For an edge $xy$, denote the old wrong indicator by $m_0$ and the
+indicators after changing just $x$ or just $y$ by $m_x,m_y$.
+If one endpoint is bad and the other is reassigned, the actual change
+minus the included single-vertex change is $-m_x\le0$. With no
+reassigned endpoint the deletion change is $-m_0\le0$.
+An edge whose two endpoints are reassigned has correction
+$m_{xy}-m_x-m_y+m_0\le2$.  All remaining corrections vanish.
+There are at most $\binom{(h-b)n}{2}$ edges of the last kind, so their
+total correction is at most $(H-b)^2n^2$, proving
+\eqref{struct:cleanup-wrong}.
+
+Put $B=11/4$ and $\beta=773/1000$.  We first deal with a color whose
+internal densities satisfy $\sum_i p_i>B$.  Give every potential
+triangle consisting of an internal edge in part $i$ and a vertex in
+an adjacent template part $j$ weight $1/(2\max(n_i,n_j))$.
+An internal edge has total load at most one.  A cross edge has load
+at most $(n_i+n_j)/(2\max(n_i,n_j))\le1$.
+An internal edge in part $i$ receives mass at least $sn/n_i$, so the
+total mass is at least $(sn/2)\sum_i p_i n_i$.
+Delete every triangle using a wrong cross edge.  The deleted mass is
+at most the number of wrong edges, since each such edge initially
+has load at most one.
+
+Write $s_3=1/5-2(u+H)/3$.  If $\sum_i p_i\le3$, extend $p$ within
+$[0,1]^5$ to total $3$. The added total is less than $3-B$, and its
+weighted contribution is at most $(3-B)a_0n$.  If $\sum_i p_i>3$,
+reduce it to total $3$ instead.  For a vector in $[0,1]^5$ of total
+$3$, the weighted sum against $n_i$ is at least the sum of the three
+smallest sizes.  This sum is at least
+$(1-b-2a_b)n\ge3s_3n$.  Consequently the remaining mass is at least
+\begin{equation}\label{struct:dense-mass}
+ \left[\frac{s}{2}\{3s_3-(3-B)a_0\}-\delta-H^2\right]n^2
+ >\frac{n^2}{20}.
+\end{equation}
+
+It remains to treat the case in which both colors satisfy
+$\sum_i p_i\le B$.  Apply Lemma~\ref{struct:allocation} to each color,
+using its own cyclic order.  The blue order is $0,2,4,1,3$.
+Use \eqref{struct:biased-weight}, then delete triangles containing a
+wrong edge.  At most $2g_bn$ auxiliary choices are invalid for any
+given internal edge.  Since each auxiliary weight is at most
+$\beta/(sn)$, its deleted mass is at most $2\beta g_b/s<1$.
+Normalize the surviving weights separately for each internal edge,
+restoring its total mass to one.  The cross-edge load of either
+color is at most
+\begin{equation}\label{struct:good-capacity}
+ \frac{\beta a_b}{s-2\beta g_b}.
+\end{equation}
+The resulting two families have combined mass
+$\sum_i\binom{n_i}{2}$.
+
+For each bad vertex $x$, independently choose one uniform vertex
+$y_i$ from each good part.  Apply the fixed partner matching to its
+attachment word, then delete matching edges $ij$ for which the actual
+color of $y_iy_j$ is wrong.  The five attachment bits are independent.
+For every type their expected Hamming distance is at least
+$(\gamma-H)/a_0$.  Lemma~\ref{struct:five-bit} gives nonclone
+probability at least $3(\gamma-H)/(10a_0)$.
+The expected number of deleted matching edges is at most
+$[\delta+(H-b)^2]/s^2$, by summing the probabilities of all wrong
+good--good edges and using $n_i n_j\ge s^2n^2$.
+The expected surviving matching size is therefore at least
+\[
+ 1+\eta_b,\qquad
+ \eta_b=\frac{3(\gamma-H)}{10a_0}
+             -\frac{\delta+(H-b)^2}{s^2}.
+\]
+
+Let $s_* =\min_i n_i$.  Give a selected triangle $xy_iy_j$ its
+sampling probability times $s_*$, adding weights if the same triangle
+is produced by several samples.  Each bad--good edge has load at most
+$s_*/n_i\le1$, because the selected pairs form a matching.  Each
+good--good edge receives additional load at most
+$bn\,s_*/(n_i n_j)\le bn/s_*\le b/s$.
+These triangles use no internal good edge and no bad--bad edge.
+They can thus be added to both color families whenever
+\begin{equation}\label{struct:local-reserve}
+ \frac{\beta a_b}{s-2\beta g_b}+\frac{b}{s}\le1.
+\end{equation}
+Their combined additional mass is at least $bn\,s_*(1+\eta_b)$.
+
+We verify the total mass without discarding the benefit of unequal
+good part sizes.  Put $m=bn$, $N=n-m$, and $r=N/5-s_*$.  The sum of
+the other four deviations from $N/5$ is $r$, so Cauchy's inequality
+gives
+\[
+ \sum_i(n_i-N/5)^2\ge r^2+r^2/4=5r^2/4.
+\]
+Hence the combined mass is at least
+\begin{align*}
+ \sum_i\binom{n_i}{2}+m s_*(1+\eta_b)
+ &\ge \frac{n^2}{10}-\frac{m^2}{10}-mr+\frac{5r^2}{8}
+                         +m s_*\eta_b-\frac{N}{2}\\
+ &\ge \frac{n^2}{10}-\frac{m^2}{2}+m s_*\eta_b-\frac{N}{2}.
+\end{align*}
+The second line follows by completing the square as follows.
+$5r^2/8-mr\ge-2m^2/5$.  Thus the mass is at least
+$n^2/10-N/2$ if
+\begin{equation}\label{struct:local-payment}
+ 2\eta_b\ge b/s.
+\end{equation}
+Indeed $s_*\ge sn$, so $m s_*\eta_b\ge m^2/2$.
+One color then has mass at least $n^2/20-N/4\ge n^2/20-n/4$.
+
+We finish by specifying the finite numerical checks, including their
+validity for every possible $b\in[0,H]$.  All denominators above are
+positive, since $s>0$ and $s-2\beta(\gamma+H)>0$.
+After multiplication by positive denominators, the reserve condition
+is the nonnegativity of
+\[
+ (s-b)\{s-2\beta(\gamma+H-b)\}-s\beta(a_0-b),
+\]
+a concave quadratic in $b$.  The payment condition is the
+nonnegativity of the concave quadratic
+\[
+ 2\left\{\frac{3(\gamma-H)s^2}{10a_0}-\delta-(H-b)^2\right\}-bs.
+\]
+It suffices to check each at $b=0,H$.  Substitution of either row of
+the table gives strict positivity at both endpoints.  Together with
+\eqref{struct:dense-mass} the complete list of margins is
+\[
+\begin{gathered}
+ \gamma-H,\quad\gamma^2-2\delta,\quad
+ \gamma H-H^2/2-\delta,\quad s,\quad s_3,\quad
+ s-2\beta(\gamma+H),\\
+ \frac{s}{2}\{3s_3-(3-B)a_0\}-\delta-H^2-1/20,\\
+ 1-\frac{\beta(a_0-b)}{s-2\beta(\gamma+H-b)}-\frac{b}{s},\qquad
+ 2\left\{\frac{3(\gamma-H)}{10a_0}
+            -\frac{\delta+(H-b)^2}{s^2}\right\}-\frac{b}{s}
+ \quad(b=0,H).
+\end{gathered}
+\]
+Every one exceeds $10^{-8}$ for both rows, by rational substitution.
+The calculation is reproduced by \texttt{verify\_local\_envelope.py}.  This proves
+all the required inequalities and completes the construction.
+\end{proof}
+
+\subsection{Degree-corrected replacement of five-cycle roots}
+\label{struct:replacement}
+
+Return to the original optimal cover $w$ of the extremal model.
+Assume that its two ordered costs are equal to $t$, that
+\[
+ t_0=\frac{49999120147}{500000000000}\le t<1/10,
+ \qquad hD_R(x)+(1-h)D_B(x)=t,\quad 0<h\le1/2,
+\]
+and that a positive-measure set of complementary five-cycle roots has
+total original root weight $W<53/1000$.  These are precisely the
+upstream facts needed in this subsection.
+
+\begin{theorem}[Degree-corrected anchor]\label{struct:degree-corrected-anchor}
+Under these assumptions one cannot have $h\ge12500/25091$.
+\end{theorem}
+\begin{proof}
+Set
+\[
+ d=\frac{728}{10^6},\quad \kappa=10^{-12},\quad
+ \delta_0=\frac{1}{5}-2t_0,\quad
+ W_0=\frac{53}{1000}+100d+\kappa.
+\]
+Writing $D=D_R+D_B$ and $u(x)=D(x)-2t$, the stationary identity gives
+$t/(1-h)\le D(x)\le t/h$.  Since
+$12500/25091=1/(2+10d)$ and $t<1/10$, we have
+\begin{equation}\label{struct:degree-window}
+ \int u=0,\qquad |u|\le d,\qquad
+ D\ge1/5-\delta_0-d.
+\end{equation}
+
+For a complementary five-cycle root $\boldsymbol\rho=(\rho_0,\ldots,\rho_4)$,
+minimize, in the essential-infimum sense,
+\[
+ F=W+10\sum_iD(\rho_i),\qquad F_*={\rm ess\,inf}\,F.
+\]
+Select a root from the positive-measure event $F<F_*+\kappa$.
+Comparison with a light root and \eqref{struct:degree-window} gives
+$W\le W_0$.
+
+We spell out the null-set issue in this selection.  Sample two further
+ordinary vertices together with all their pair decorations.  Each
+fixed five-subset of these seven vertices has the ordinary five-point
+law.  Outside a common null set, every such subset which is a
+complementary five-cycle has objective at least $F_*$, every relevant
+triangle is covered, and every root degree satisfies
+\eqref{struct:degree-window}.  Fubini's theorem, restricted to the
+positive-measure near-minimal event, permits a fixed root for which
+these properties hold for almost every one- and two-step replacement.
+This uses no attainment of $F_*$ and introduces no independence
+assumption after a replacement.
+
+Let $A_i$ be the five disjoint clone-attachment classes of this root,
+$a_i$ their masses, and $b$ the remaining attachment mass.  Root edge
+decorations are retained in all subsequent comparisons.  Write
+$S(x)=\sum_jw(x,\rho_j)$,
+$R(x)=\sum_{j\ne i}w(x,\rho_j)$ for $x\in A_i$,
+$r_i=\sum_{j\ne i}w(\rho_i,\rho_j)$, and $u_i=u(\rho_i)$.
+For $x\in A_i$ define
+\begin{align}
+ v(x)&=R(x)-r_i+10(u(x)-u_i)+\kappa,\nonumber\\
+ e(x)&=S(x)-1+5(u(x)-u_i)+\kappa/2.
+ \label{struct:residuals}
+\end{align}
+Replacing $\rho_i$ by $x$ preserves the template and changes $F$ by
+$v(x)-\kappa$.  Near-minimality therefore implies $v(x)\ge0$.
+
+Let $j,k$ be the two template neighbors of $i$ in the color of
+$x\rho_i$.  Put $P=w(\rho_i,\rho_j)+w(\rho_i,\rho_k)$, let $O$ be
+the sum of the other two nonself attachment weights, and let
+$\sigma_j,\sigma_k$ be the two triangle-cover slacks on
+$x\rho_i\rho_j$ and $x\rho_i\rho_k$.  Expansion gives the identity
+\begin{equation}\label{struct:positive-residual}
+ 2e=v+(r_i-P)+O+\sigma_j+\sigma_k.
+\end{equation}
+Every term on the right is nonnegative.  Thus $e\ge0$ and $v\le2e$.
+A bad attachment has two disjoint partner edges.  Adding their cover
+inequalities gives $S(x)\ge2-W$.
+
+Put
+\[
+ \begin{gathered}
+ Q=\int_{\bigcup_iA_i}e,\qquad M=\sum_i|a_i-1/5|,\qquad
+ \epsilon=5dM+\kappa/2,\\
+ c=1-W_0-5d,\qquad c_1=1-W_0-30d.
+ \end{gathered}
+\]
+We have $0<c_1\le c\le1$.  Since
+$\int S=\sum_iD(\rho_i)$ and $\int u=0$, direct integration of
+\eqref{struct:residuals} gives
+\begin{align}
+ Q+(1-W-5d)b
+ &\le10t-1-5\sum_i(a_i-1/5)u_i+\kappa/2\nonumber\\
+ &\le\epsilon.
+ \label{struct:first-budget}
+\end{align}
+To see the $5db$ term explicitly, the bad part of
+$\int u$ has absolute value at most $db$, while its attachment sum
+is at least $(2-W)b$.  Thus
+$Q+cb\le\epsilon$ and $\int_{\cup A_i}v\le2Q$.
+
+Replace $\rho_i$ by $x\in A_i$.  Use primes for the new root, and
+use tolerance $v(x)$ in its residual definition.  Its objective is
+at most $F_*+v(x)$, and
+$W'\le W_0+20d+v(x)$.
+A change of one attachment coordinate cannot change a good point's
+clone type if it is good both before and after the change: for two
+distinct types, their prescribed values differ on two of the other
+three coordinates.  Consequently $M'\le M+b+b'$.
+An old point of type $j\ne i$ joined to $x$ by a wrong edge becomes
+bad after replacement.
+
+Apply \eqref{struct:first-budget} to the new root.  Using $b'\le1$
+and the preceding bounds gives
+\begin{equation}\label{struct:second-budget}
+ Q'+c_1b'\le\epsilon+5db+\tfrac32v(x).
+\end{equation}
+Indeed before relaxation the left side is
+$Q'+(1-W'-5d)b'$, and the right side is at most
+$5d(M+b+b')+v(x)/2$. Substitution gives the displayed inequality.
+It remains valid if $W'>1$, since $S'\ge2-W'$ remains a valid lower
+bound.  Integrating over the original good attachments yields
+\begin{equation}\label{struct:integrated-budget}
+ \int_{\cup A_i}(Q'+c_1b')
+ \le\epsilon+5db+3Q
+ \le4\epsilon-(3c-5d)b.
+\end{equation}
+
+For an ordered pair $x\in A_i$, $y\in A_j$, $i\ne j$, suppose that
+$y$ remains good after replacing $\rho_i$ by $x$.  Its type $j$ and
+self root do not change, so
+\[
+ w(x,y)-w(\rho_i,y)=e'(y)-e(y)+(\kappa-v(x))/2.
+\]
+Its absolute value is at most $e'(y)+e(y)+v(x)/2+\kappa/2$.
+If $y$ becomes bad, use the bound one instead.  If every class mass
+is at least $m\ge0$, this proves
+\begin{align}
+ E_{\rm row}
+ &:={\sum_{i\ne j}}\int_{A_i\times A_j}
+             |w(x,y)-w(\rho_i,y)|\nonumber\\
+ &\le\int_{\cup A_i}(Q'+b')+2(1-m)Q+\kappa/2
+ \le C_e(m)\epsilon+\kappa/2,
+ \qquad C_e(m)=\frac{4}{c_1}+2(1-m).
+ \label{struct:row-error}
+\end{align}
+The two original-residual terms each acquire a factor at most $1-m$ because their other endpoint must lie in a different good class.  For the
+last inequality use $c_1\le1$, $3c\ge5d$, and
+\eqref{struct:integrated-budget}.
+
+We next derive the class-mass equations, rather than assuming an
+approximate symmetry of the attachment matrix.  From
+\eqref{struct:positive-residual}, a same-color partner attachment
+obeys
+\[
+ w(x,\rho_j)\le w(\rho_i,\rho_k)+e(x)+10d.
+\]
+this follows by solving the slack identity for that attachment and
+bounding its nonnegative terms by $2e$.  A nonpartner attachment is
+at most $2e(x)$, since it occurs in $O$.  For fixed column $j$, the
+four possible partner root edges $\rho_i\rho_k$ are all distinct.
+Integrating, and bounding the self class and bad class by their
+masses, gives
+\begin{equation}\label{struct:column-bound}
+ D(\rho_j)\le a_j+a_{\max}W_0+b+2Q+10d.
+\end{equation}
+This argument is meaningful even if a class is empty.
+If all classes have mass at least $m$, then $a_{\max}\le1-4m$,
+and \eqref{struct:column-bound} implies
+\begin{equation}\label{struct:minimum-update}
+ a_j\ge\frac{1}{5}-\delta_0-11d-(1-4m)W_0-(2+1/c)\epsilon.
+\end{equation}
+Also $a_j\ge1/5-(M+b)/2$, since the sum of the five deviations is
+$-b$, and $M\le2-10m$.
+
+Now take $m>0$ and define $p_{ij}$, for $i\ne j$, as the conditional
+mean of $w(x,\rho_j)$ over $A_i$, with $p_{ii}=0$.
+The inequality $R\le r_i+20d+v$ and the individual-attachment bounds
+above imply respectively
+\[
+ \sum_jp_{ij}\le W_0+20d+2Q/m,\qquad
+ \sum_jp_{ji}\le W_0+40d+2Q/m.
+\]
+Set $s_{ij}=(p_{ij}+p_{ji})/2$ and
+$(Lf)_i=\sum_j s_{ij}(f_i-f_j)$.  Every row sum of $s$ is at most
+\begin{equation}\label{struct:laplacian-degree}
+ s_{\max}=W_0+30d+2\epsilon/m,
+\end{equation}
+and symmetry and nonnegativity give $\|L\|_1\le2s_{\max}$.
+Comparing the same ordinary edge with the root attachments at its two
+ends and using \eqref{struct:row-error} gives
+\[
+ \sum_{i<j}a_i a_j|p_{ij}-p_{ji}|\le E_{\rm row}.
+\]
+Therefore the actual antisymmetric error
+\[
+ T_i=\frac{1}{2}\sum_j(a_i+a_j)(p_{ji}-p_{ij})
+ \quad\hbox{satisfies}\quad
+ \sum_i|T_i|\le2E_{\rm row}/m,
+\]
+because $a_i+a_j\le2a_i a_j/m$.
+
+Write $Q_i=\int_{A_i}e$, $U_i=\int_{A_i}u$, and
+$B_i=\int_{\rm bad}w(x,\rho_i)$.  Integrating
+$S=1+e-5(u-u_i)-\kappa/2$ over each class, and then using symmetry
+of $w$, gives the exact column equation
+\begin{equation}\label{struct:column-equation}
+ D(\rho_i)=a_i-(La)_i+Q_i-5(U_i-a_i u_i)
+                       -a_i\kappa/2+B_i+T_i.
+\end{equation}
+For example, its matrix identity is
+$a_jp_{ji}-a_ip_{ij}=T_{ij}-s_{ij}(a_i-a_j)$.
+summing this identity supplies precisely the last two matrix terms.
+
+The right side after solving \eqref{struct:column-equation} for
+$[(I-L)(a-1/5)]_i$ is
+\[
+ (2t-1/5)+(1-5a_i)u_i+5U_i-Q_i+a_i\kappa/2-B_i-T_i.
+\]
+Here $\sum_i|(1-5a_i)u_i|\le5dM$.
+For the class means one must retain their cancellation.  Since
+$|U_i|\le a_i d$ and $|\sum_iU_i|\le bd$, one of the positive or
+negative supports has at most two of the five coordinates.  Its
+absolute sum is at most $2a_{\max}d$, so
+\[
+ 5\sum_i|U_i|\le20a_{\max}d+5bd\le4d+10dM+5bd.
+\]
+We also have $\sum_iB_i\le5b$, $\sum_iQ_i=Q$, and
+$|2t-1/5|\le\delta_0$.  Taking $\ell^1$ norms in the exact equation
+and using \eqref{struct:row-error} consequently yields
+\begin{equation}\label{struct:mass-update}
+ (1-2s_{\max})M\le4d+5\delta_0+C(m)\epsilon+\kappa/m,
+ \qquad C(m)=3+\frac{5+5d}{c}+\frac{2C_e(m)}{m}.
+\end{equation}
+In this simplification, $15dM+\kappa/2\le3\epsilon$ and
+$Q+(5+5d)b\le(5+5d)\epsilon/c$ follow from $Q+cb\le\epsilon$.
+
+We record the rational iteration completely.  Let $\lfloor x\rfloor_g$
+and $\lceil x\rceil_g$ denote outward rounding to multiples of
+$10^{-12}$.  Start with $m=0$, $X=2$.  Repeat the following two steps $40$ times.
+\begin{enumerate}
+\item Put $E=5dX+\kappa/2$ and replace $m$ by the maximum of its old
+value and
+\[
+ \left\lfloor\frac{1}{5}-\delta_0-11d-(1-4m)W_0-(2+1/c)E\right\rfloor_g,
+ \quad
+ \left\lfloor\frac{1}{5}-\frac{X+E/c}{2}\right\rfloor_g.
+\]
+\item Replace $X$ by $\min(X,2-10m)$ and recompute $E=5dX+\kappa/2$.
+If $m>0$, put $S=W_0+30d+2E/m$ and
+$A=1-2S-5dC(m)$.  If $A>0$, also replace $X$ by
+\[
+ \min\left(X,\left\lceil
+ \frac{4d+5\delta_0+C(m)\kappa/2+\kappa/m}{A}
+ \right\rceil_g\right).
+\]
+\end{enumerate}
+Equations \eqref{struct:minimum-update} and
+\eqref{struct:mass-update} prove inductively that $a_i\ge m$ and
+$M\le X$.  Only positive denominators are used.  All operations are
+on the displayed rational constants, giving
+\[
+ m=\frac{6145334947}{31250000000},\qquad
+ X=\frac{1334134373}{200000000000}.
+\]
+The script \texttt{verify\_degree\_corrected\_anchor.py} implements
+exactly this iteration.
+In particular, with $E=5dX+\kappa/2$,
+\begin{equation}\label{struct:final-anchor-numbers}
+ \frac{X+E/c}{2}\le \frac{104665053}{31250000000}<0.004,
+ \qquad \frac{2E}{c_1}\le\frac{56974157}{10^{12}}<0.000057.
+\end{equation}
+
+Finally, wrong edges between distinct original good classes force the
+second endpoint to become bad after replacement.  Thus their ordered
+mass is at most $\int_{\cup A_i}b'$, which is bounded by
+\eqref{struct:integrated-budget}.  Assign each original bad attachment
+to a type minimizing its wrong-edge mass to the original good classes.
+For every fixed good neighbor, exactly two of the five proposed types
+produce a wrong cross edge.  Averaging over the five types therefore
+bounds this contribution by $(2/5)b(1-b)$. Bad--bad edges contribute
+at most $b^2/2$.
+The final unordered wrong-edge mass is at most
+\[
+ \frac{4\epsilon-(3c-5d)b}{2c_1}
+       +\frac{2}{5}b(1-b)+\frac{b^2}{2}
+ \le \frac{2\epsilon}{c_1}.
+\]
+For the last inequality use $3c-5d\ge c_1$ and $0\le b\le1$. The remaining correction is at most $-b/10+b^2/10\le0$.
+Adding total mass $b$ to the five classes makes each final deviation
+from $1/5$ at most $(M+b)/2$.  Equation
+\eqref{struct:final-anchor-numbers} therefore places this same model
+strictly inside the first neighborhood of
+Theorem~\ref{struct:local-packing}.
+
+To finish, fix the selected root and sample ordinary iid vertices
+with their five attachment decorations and their original mutual
+edge decorations.  Use the measurable minimizing assignment just
+defined, breaking ties by the smallest type.  Class sizes and both
+original cover costs converge to their corresponding integrals.
+Wrong-edge density also converges: disjoint ordinary vertex pairs
+are independent, and pairs sharing a vertex make up only $O(1/n)$
+of the variance calculation.  All strict margins above consequently
+hold simultaneously with probability tending to one.  The original
+cover has each unordered cost $(t/2+o(1))n^2$, whereas
+Theorem~\ref{struct:local-packing} supplies a one-color fractional
+packing of mass $n^2/20-O(n)$.  Since $t<1/10$, this contradicts
+weak duality for sufficiently large samples.  The assumption on $h$
+is impossible.
+\end{proof}

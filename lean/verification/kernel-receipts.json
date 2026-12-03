@@ -1,0 +1,36 @@
+{
+  "as_of_utc": "2026-12-01T15:50:02.643595+00:00",
+  "declaration": "Jacobson.Manuscript.asymptotic_of_frozen_integer_certificates",
+  "type": "Jacobson.JacobsonAsymptotic",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "log_file": "replay-auxiliary-18308.log",
+  "axiom_output": "'Jacobson.Manuscript.asymptotic_of_frozen_integer_certificates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "receipts": {
+    "Jacobson.CertificateTwoVarianceIntegerAssembly": {
+      "Status": "accepted",
+      "Module": "Jacobson.CertificateTwoVarianceIntegerAssembly",
+      "SourceSHA256": "2B506C909E138E776C2CEE17D39E8653177E0CB53DCAF8518069388F78173126",
+      "Imports": "{\"Jacobson.CertificateTwoRootAllowances\":\"12552/639317368811977539\",\"Jacobson.CertificateUniversalVarianceBlockRootBound\":\"63288/639317353604453699\",\"Jacobson.CertificateStationarityBlockRootBound\":\"63720/639317365183932403\"}",
+      "InputSHA256": "{\"Jacobson.CertificateTwoRootAllowances\":\"41A1FDC00BB404F91709C3DE1F18C719C8612B208B84ED9A5CA2ABFADE04D888\",\"Jacobson.CertificateUniversalVarianceBlockRootBound\":\"D5530235567F480E3494CB9D3249361B204DB8EF438B5DB66040A27C2E69C884\",\"Jacobson.CertificateStationarityBlockRootBound\":\"A832529C0D13251C5E776F72361906CE28AD396AE5C3A1A632B98F3E031B7835\"}",
+      "OutputSHA256": "D9AD575785C4709C07B1D0EB149BEFFE7A406945E9FE469F06CD7AAC87727A28",
+      "EndedUTC": "2026-12-01T15:48:43.6191448Z",
+      "WallSeconds": 40.8892354
+    },
+    "Jacobson.CertificateTwoVarianceIntegerAudit": {
+      "Status": "accepted",
+      "Module": "Jacobson.CertificateTwoVarianceIntegerAudit",
+      "SourceSHA256": "466E490BA370652FCB02A4CBEDE572EA9762D6DD6B6F46B70868C754F25CB95D",
+      "Imports": "{\"Jacobson.CertificateTwoVarianceIntegerAssembly\":\"13584/639317369227398487\"}",
+      "InputSHA256": "{\"Jacobson.CertificateTwoVarianceIntegerAssembly\":\"D9AD575785C4709C07B1D0EB149BEFFE7A406945E9FE469F06CD7AAC87727A28\"}",
+      "OutputSHA256": "01C09D70862A2203DE0CA6F744F80FFC682F05D0F2CB8FEACE2EDBCCE1CEFA29",
+      "EndedUTC": "2026-12-01T15:49:10.4333258Z",
+      "WallSeconds": 26.4154668
+    }
+  },
+  "statement_source_sha256": "15ca2904cb013e8dcfaebcb9a6f65a8bb451e6a1fd02bfbebd7f1f502f38e1a9",
+  "project_source_archive_sha256": "95f3e2a17cb6821456234778b36c2538cd278af49a7cc7958f1813410d5ea04e"
+}

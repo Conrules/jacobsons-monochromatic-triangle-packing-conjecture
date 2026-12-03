@@ -1,0 +1,9 @@
+**/.lake/
+**/__pycache__/
+*.pyc
+/paper/manuscript/*.aux
+/paper/manuscript/*.fdb_latexmk
+/paper/manuscript/*.fls
+/paper/manuscript/*.log
+/paper/manuscript/*.out
+/paper/manuscript/*.toc

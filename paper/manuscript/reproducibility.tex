@@ -1,0 +1,43 @@
+
+\clearpage
+\appendix
+\section{Reproducing the exact computations}
+\label{sec:reproducibility}
+
+The machine-readable witnesses and the independent verifiers are
+part of the accompanying research tree. From the directory containing
+the LaTeX source, run
+\begin{verbatim}
+python ../verify_source.py
+\end{verbatim}
+with Python assertions enabled. Verification uses only the Python
+standard library. It requires neither the numerical optimizer used
+to search for witnesses nor floating-point acceptance tests.
+
+The driver checks the digests of the universal lower certificate
+\path{certificate_blend_repaired.json}, the parent variance certificate
+\path{certificate_variance_theta4957.json}, and the stationary variance
+certificate \path{certificate_variance_station_001752.json}.
+It invokes \path{verify_conditional.py} on the universal variance
+certificate \path{certificate_universal_variance_v2.json} and on the
+stationary one. The stationary check recomputes the parent, the lower
+fee bound, the five-cycle density inequality, and the exact arithmetic
+for the stated prerequisite on the multiplier. The light-root
+certificate \path{c5_light_01_retry.json} is verified by
+\path{verify_c5_polynomial.py}, which rebuilds the objective from its
+definition. The data \path{c5_density_first.json} give the density row.
+
+For the local arguments the driver checks the attachment-word
+enumeration, the product-law bound, the root-edge conflict inequality,
+the cyclic allocation bound, and the rational comparisons for the
+five-part packing. The later checks verify the low-weight graph
+estimates, the effective-support inequality on \(100^2\) rational
+boxes, and the degree-corrected anchor iteration. In each interval
+calculation that uses a square root, the estimate is rounded outward
+using rational endpoints.
+
+These routines verify the finite arithmetic hypotheses of the
+lemmas in the paper. The probabilistic interpretation of the rows,
+the first-order conditions, and the construction of a feasible
+packing after deletion of wrong cross edges are given in the proofs
+above.

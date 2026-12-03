@@ -1,0 +1,3 @@
+# Preserve the bytes used by the proof and certificate SHA-256 checks.
+* -text
+*.pdf binary
